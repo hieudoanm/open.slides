@@ -2,14 +2,16 @@
 
 ## Functional requirements
 
-- **FR-1** Render a library of 16 complete presentation template systems.
+- **FR-1** Render a library of 11 complete presentation template systems.
 - **FR-2** Provide at least 10 editable slides per template; the current
   catalog standard is 11 slides per template.
-- **FR-3** Render scaled slide previews for covers, agendas, problem/solution
-  narratives, statistics, processes, timelines, comparisons, matrices, teams,
-  quotes, and closing slides.
+- **FR-3** Render scaled slide previews for the complete controlled slide-type
+  set: core narrative layouts plus poster, section, editorial, spotlight,
+  dashboard, funnel, lanes, kanban, storyboard, gallery, radial, memo,
+  schedule, and checklist layouts. Poster covers must use structurally distinct
+  variants rather than repeating one composition across specialist templates.
 - **FR-4** Support search across template names, taglines, descriptions,
-  categories, tone, and use cases.
+  categories, tone, use cases, and visual-identity variant names.
 - **FR-5** Support category filtering, popularity/name/slide-count sorting,
   and an empty-result reset path.
 - **FR-6** Allow users to save favorite templates in browser `localStorage`
@@ -20,8 +22,9 @@
   selection, Escape close, and ArrowLeft/ArrowRight slide navigation.
 - **FR-9** Generate shareable `?template=<id>` links and restore the linked
   template when the application loads.
-- **FR-10** Allow accent-color and font-personality customization before
-  export.
+- **FR-10** Allow visual-identity, accent-color, and font-personality
+  customization before export. Spectrum Core must expose all sixteen theme
+  variants through the detail-modal theme switcher.
 - **FR-11** Allow company/brand, presentation title/product, audience, and
   closing-ask copy overrides before export.
 - **FR-12** Reflect customization immediately in the preview.

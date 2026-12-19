@@ -1,27 +1,28 @@
 # 05 — Data Model
 
 Open Slides owns no server database. Its canonical data is the typed template
-catalog committed at `packages/landing/src/data/templates.ts`.
+catalog committed under `packages/landing/src/data/`.
 
 ## Core catalog types
 
 ### `SlideTemplate`
 
-| Field         | Purpose                                                             |
-| ------------- | ------------------------------------------------------------------- |
-| `id`          | Stable URL/export identifier used in `?template=<id>` and filenames |
-| `name`        | Human-readable template system name                                 |
-| `tagline`     | Short card-level positioning copy                                   |
-| `description` | Longer modal and export metadata description                        |
-| `category`    | Controlled catalog category                                         |
-| `useCases`    | Searchable practical applications                                   |
-| `tone`        | Searchable tonal descriptor                                         |
-| `difficulty`  | `Starter`, `Polished`, or `Advanced`                                |
-| `popularity`  | Deterministic popularity sort weight                                |
-| `featured`    | Optional hero-selection marker                                      |
-| `theme`       | Visual system used by HTML preview and PowerPoint export            |
-| `content`     | Replaceable narrative entities and reusable copy                    |
-| `slides`      | Ordered `SlideSpec` sequence                                        |
+| Field           | Purpose                                                              |
+| --------------- | -------------------------------------------------------------------- |
+| `id`            | Stable URL/export identifier used in `?template=<id>` and filenames  |
+| `name`          | Human-readable template system name                                  |
+| `tagline`       | Short card-level positioning copy                                    |
+| `description`   | Longer modal and export metadata description                         |
+| `category`      | Controlled catalog category                                          |
+| `useCases`      | Searchable practical applications                                    |
+| `tone`          | Searchable tonal descriptor                                          |
+| `difficulty`    | `Starter`, `Polished`, or `Advanced`                                 |
+| `popularity`    | Deterministic popularity sort weight                                 |
+| `featured`      | Optional hero-selection marker                                       |
+| `theme`         | Default visual system used by HTML preview and PowerPoint export     |
+| `themeVariants` | Optional switchable visual identities; Spectrum Core defines sixteen |
+| `content`       | Replaceable narrative entities and reusable copy                     |
+| `slides`        | Ordered `SlideSpec` sequence                                         |
 
 ### `Theme`
 
@@ -43,20 +44,36 @@ Supported motifs are `orbs`, `grid`, `waves`, `mono`, `editorial`, `neon`,
 `paper`, and `blueprint`. PowerPoint export must implement each motif using
 editable shapes.
 
+### `ThemeVariant`
+
+A `ThemeVariant` has a stable `id`, human-readable `name`, short `description`,
+and complete `Theme`. Variants are visual identities only: selecting one must
+not change slide order, copy, layout types, or export structure. Spectrum Core
+currently exposes the sixteen legacy identities as variants.
+
 ### `SlideSpec`
 
 Every slide has a controlled `type` and `title`. Optional structured content
 includes:
 
-- `eyebrow`, `subtitle`, `quote`, `quoteBy`, `notes`, and `visualLabel`;
+- `eyebrow`, `subtitle`, `quote`, `quoteBy`, `notes`, `visualLabel`, and
+  layout-specific variants such as `posterVariant`;
 - `bullets` for concise narrative points;
 - `stats` with value, label, and optional detail;
 - `steps` with title and detail;
-- `columns` for comparison, matrix, and team cards.
+- `columns` for comparison, matrix, team, lanes, gallery, and radial cards.
 
-Supported types are `cover`, `agenda`, `problem`, `solution`, `split`,
+Supported core types are `cover`, `agenda`, `problem`, `solution`, `split`,
 `stats`, `process`, `timeline`, `comparison`, `quote`, `team`, `matrix`, and
-`closing`.
+`closing`. Specialist structural types are `poster`, `section`, `editorial`,
+`spotlight`, `dashboard`, `funnel`, `lanes`, `kanban`, `storyboard`, `gallery`,
+`radial`, `memo`, `schedule`, and `checklist`.
+
+A template may reuse a slide type, but a specialist system must use those types
+to create a meaningfully different information architecture rather than acting
+as a recolored copy of Spectrum Core. Poster covers additionally support seven
+structural variants: `card`, `centered`, `cinematic`, `split`, `banner`,
+`mosaic`, and `stacked`.
 
 ### `DeckContent`
 
@@ -67,8 +84,8 @@ stable replacement keys for customization.
 
 ## Customization model
 
-`TemplateCustomization` supports optional `accent`, `font`, `displayFont`,
-`company`, `product`, `audience`, and `callToAction` values.
+`TemplateCustomization` supports optional `themeId`, `accent`, `font`,
+`displayFont`, `company`, `product`, `audience`, and `callToAction` values.
 
 Personalization is deterministic:
 
@@ -77,7 +94,8 @@ Personalization is deterministic:
 3. Nested stats, steps, columns, notes, quotes, bullets, and visual labels are
    traversed.
 4. Slide order, slide count, and slide types are preserved.
-5. The effective theme independently applies accent and typography overrides.
+5. The effective theme first selects the requested `themeId` variant when the
+   template defines variants, then applies accent and typography overrides.
 
 ## PowerPoint file model
 

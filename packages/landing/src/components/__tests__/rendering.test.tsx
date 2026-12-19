@@ -22,12 +22,12 @@ describe('OpenSlidesApp static rendering', () => {
     expect(html).toContain('Pick a deck system, not a blank slide.');
     expect(html).toContain('From template to presentation in three steps.');
     expect(html).toContain('Built for fast, practical reuse.');
-    expect(html).toContain('Aurora Pitch');
-    expect(html).toContain('Haven Nonprofit');
+    expect(html).toContain('Spectrum Core');
+    expect(html).toContain('Mission Impact');
     expect((html.match(/Open template/g) ?? []).length).toBeGreaterThanOrEqual(
-      16
+      templates.length
     );
-    expect(html).toContain('176');
+    expect(html).toContain('121');
   });
 });
 
@@ -56,7 +56,7 @@ describe('SlidePreview rendering', () => {
     expect(html).toContain('Make it yours');
     expect(html).toContain('Open Slides');
     expect((html.match(/slide-preview/g) ?? []).length).toBeGreaterThanOrEqual(
-      176
+      121
     );
   });
 
@@ -102,9 +102,9 @@ describe('template cards and detail panels', () => {
         />
       </>
     );
-    expect(html).toContain('Aurora Pitch');
-    expect(html).toContain('Save Aurora Pitch to favorites');
-    expect(html).toContain('Remove Aurora Pitch from favorites');
+    expect(html).toContain('Spectrum Core');
+    expect(html).toContain('Save Spectrum Core to favorites');
+    expect(html).toContain('Remove Spectrum Core from favorites');
     expect(html).toContain('11 slides');
   });
 
@@ -130,8 +130,8 @@ describe('template cards and detail panels', () => {
     expect((html.match(/Show slide/g) ?? []).length).toBe(11);
   });
 
-  it('renders a second template flavor including matrix prioritization', () => {
-    const template = templates[1];
+  it('renders the workshop template flavor including matrix prioritization', () => {
+    const template = templates[3];
     const html = renderToStaticMarkup(
       <TemplateDetail
         template={template}

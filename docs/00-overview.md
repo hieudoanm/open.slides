@@ -17,7 +17,8 @@ Product vision and scope for Open Slides.
     software or uploading confidential content.
 - **Surfaces:**
   - `packages/landing` — static Next.js application deployed to GitHub Pages;
-  - `packages/landing/src/data/templates.ts` — canonical template catalog;
+  - `packages/landing/src/data/` — canonical core themes and specialized
+    template catalog modules;
   - `packages/landing/src/lib/pptx.ts` — browser-local PowerPoint renderer;
   - `assets/` — canonical brand media and synchronization scripts;
   - `docs/` — normative product and engineering specification.
@@ -27,14 +28,23 @@ Product vision and scope for Open Slides.
 
 ## Current catalog shape
 
-The catalog contains 16 template systems and 176 slides. Every template has 11
+The catalog contains 11 template systems and 121 slides. Every template has 11
 slides, a complete visual theme, reusable content placeholders, speaker notes,
 and a narrative arc covering opening, context, recommendation, proof,
-execution, ownership, customer voice, and next step.
+execution, ownership, audience voice, and next step.
 
-Template categories currently include pitch, business, keynote, product,
-marketing, update, education, proposal, roadmap, portfolio, reporting, webinar,
-creative, event, finance, and nonprofit use cases.
+`Spectrum Core` is the consolidated universal narrative system. It preserves
+the original color-variant decks as sixteen switchable visual identities rather
+than pretending those recolors are separate templates. The other ten systems
+are structurally distinct specialist decks for editorial impact reporting,
+operating reviews, facilitated workshops, product launches, investor updates,
+training sessions, event production, campaigns, creative portfolios, and
+nonprofit missions.
+
+Specialist decks use dedicated layout architectures such as poster covers,
+section dividers, editorial figure/copy spreads, metric spotlights, operating
+dashboards, funnels, ownership lanes, kanban boards, storyboards, gallery
+grids, radial systems, memos, schedules, and checklists.
 
 ## Product principles
 

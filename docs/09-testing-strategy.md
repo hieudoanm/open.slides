@@ -9,7 +9,8 @@ Coverage expectations include:
 
 - template count, ID uniqueness, slide count, title, notes, and theme validity;
 - copy replacement across top-level and nested slide content;
-- visual theme resolution and typography precedence;
+- visual theme resolution, Spectrum Core variant selection, and typography
+  precedence;
 - PowerPoint rendering for the complete catalog;
 - sparse optional slide content and default motif handling;
 - route, metadata, layout, sitemap, error, loading, and not-found rendering;
@@ -32,7 +33,7 @@ CI cannot regress below the threshold silently.
 
 The current suite intentionally tests the real catalog rather than only small
 fixtures. This catches broken template data, missing slide types, and export
-rendering regressions across all 176 slides.
+rendering regressions across all 121 slides.
 
 Run with:
 

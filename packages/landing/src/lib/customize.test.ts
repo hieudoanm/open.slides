@@ -4,15 +4,17 @@ import { templates } from '@/data/templates';
 import { hasContentCustomization, personalizeTemplate } from '@/lib/customize';
 
 describe('template catalog', () => {
-  it('contains 16 complete template systems', () => {
-    expect(templates).toHaveLength(16);
-    expect(new Set(templates.map((template) => template.id)).size).toBe(16);
+  it('contains one consolidated core system and ten specialized layout systems', () => {
+    expect(templates).toHaveLength(11);
+    expect(new Set(templates.map((template) => template.id)).size).toBe(11);
+    expect(templates[0].id).toBe('spectrum-core');
+    expect(templates[0].themeVariants).toHaveLength(16);
   });
 
-  it('ships 176 editable slides with required presentation copy', () => {
+  it('ships 121 editable slides with required presentation copy', () => {
     expect(
       templates.reduce((count, template) => count + template.slides.length, 0)
-    ).toBe(176);
+    ).toBe(121);
     for (const template of templates) {
       expect(template.slides.length).toBeGreaterThanOrEqual(10);
       expect(template.theme.accent).toMatch(/^#?[0-9a-f]{6}$/i);
@@ -21,6 +23,46 @@ describe('template catalog', () => {
         expect(slide.notes?.trim()).not.toBe('');
       }
     }
+  });
+
+  it('keeps every template structurally distinct and covers the new layout types', () => {
+    const sequences = templates.map((template) =>
+      template.slides.map((slide) => slide.type).join('|')
+    );
+    expect(new Set(sequences).size).toBe(templates.length);
+
+    const specializedTypes = new Set(
+      templates
+        .slice(1)
+        .flatMap((template) => template.slides.map((slide) => slide.type))
+    );
+    const structuralTypes = [
+      'poster',
+      'section',
+      'editorial',
+      'spotlight',
+      'dashboard',
+      'funnel',
+      'lanes',
+      'kanban',
+      'storyboard',
+      'gallery',
+      'radial',
+      'memo',
+      'schedule',
+      'checklist',
+    ] as const;
+    for (const type of structuralTypes) {
+      expect(specializedTypes.has(type)).toBe(true);
+    }
+
+    const posterVariants = templates
+      .slice(1)
+      .flatMap((template) => template.slides)
+      .filter((slide) => slide.type === 'poster')
+      .map((slide) => slide.posterVariant ?? 'card');
+    expect(posterVariants).toHaveLength(7);
+    expect(new Set(posterVariants).size).toBe(7);
   });
 });
 

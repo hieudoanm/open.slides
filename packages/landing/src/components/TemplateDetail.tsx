@@ -65,6 +65,8 @@ export default function TemplateDetail({
     [template, customization]
   );
   const slide = previewTemplate.slides[slideIndex];
+  const activeThemeVariantId =
+    customization.themeId ?? template.themeVariants?.[0]?.id;
 
   const copyShareLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}?template=${template.id}`;
@@ -208,7 +210,49 @@ export default function TemplateDetail({
                 <h3 className="card-title text-lg font-black">
                   Visual identity
                 </h3>
-                <label className="label-text text-xs font-black tracking-wider uppercase opacity-60">
+                {template.themeVariants?.length ? (
+                  <>
+                    <label className="label-text text-xs font-black tracking-wider uppercase opacity-60">
+                      Theme system
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {template.themeVariants.map((variant) => (
+                        <button
+                          key={variant.id}
+                          type="button"
+                          className={`btn btn-outline btn-sm h-auto min-h-0 justify-start gap-2 px-2 py-2 text-left ${
+                            activeThemeVariantId === variant.id
+                              ? 'btn-primary'
+                              : ''
+                          }`}
+                          onClick={() => update('themeId', variant.id)}
+                          aria-pressed={activeThemeVariantId === variant.id}
+                          aria-label={`Use ${variant.name} theme`}>
+                          <span className="flex shrink-0 -space-x-1">
+                            {[
+                              variant.theme.background,
+                              variant.theme.accent,
+                              variant.theme.accent2,
+                            ].map((color) => (
+                              <span
+                                key={color}
+                                className="border-base-100 h-4 w-4 rounded-full border"
+                                style={{ background: color }}
+                              />
+                            ))}
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-xs font-bold">
+                            {variant.name.replace(
+                              / (Pitch|Business|Keynote|Launch|Marketing|Update|Education|Proposal|Roadmap|Portfolio|Report|Webinar|Creative|Event|Finance|Nonprofit)$/,
+                              ''
+                            )}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
+                <label className="label-text mt-3 text-xs font-black tracking-wider uppercase opacity-60">
                   Accent color
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -216,7 +260,7 @@ export default function TemplateDetail({
                     <button
                       key={color}
                       type="button"
-                      className={`h-8 w-8 rounded-full border-2 border-white shadow ring-offset-2 transition ${(customization.accent ?? template.theme.accent) === color ? 'ring-neutral ring-2' : 'ring-1 ring-black/10'}`}
+                      className={`h-8 w-8 rounded-full border-2 border-white shadow ring-offset-2 transition ${(customization.accent ?? theme.accent) === color ? 'ring-neutral ring-2' : 'ring-1 ring-black/10'}`}
                       style={{ background: color }}
                       onClick={() => update('accent', color)}
                       aria-label={`Use accent color ${color}`}
@@ -231,7 +275,7 @@ export default function TemplateDetail({
                 <select
                   id="font-choice"
                   className="select select-bordered w-full"
-                  value={customization.font ?? template.theme.font}
+                  value={customization.font ?? theme.font}
                   onChange={(event) =>
                     setCustomization((current) => ({
                       ...current,

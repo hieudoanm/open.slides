@@ -15,7 +15,7 @@ Exports:
 - `accentSwatches` — permitted quick accent choices;
 - `fontChoices` — labeled font-personality options.
 
-Catalog invariants are tested: 16 unique template IDs, 176 total slides,
+Catalog invariants are tested: 11 unique template IDs, 121 total slides,
 non-empty slide titles, speaker notes, and valid accent colors.
 
 ### `lib/customize.ts`
@@ -34,8 +34,9 @@ The function must not mutate the source template.
 
 Exports:
 
-- `resolveTheme(template, customization)` — merges visual overrides with the
-  source theme;
+- `resolveTheme(template, customization)` — selects a matching `themeVariants`
+  entry when `themeId` is supplied, then merges accent and typography overrides
+  with the source theme;
 - `downloadTemplate(template, customization)` — lazy-loads `pptxgenjs`,
   renders every slide, and writes `<template-id>-open-slides.pptx`.
 

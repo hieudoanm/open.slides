@@ -123,7 +123,7 @@ describe('OpenSlidesApp interactions', () => {
   it('searches, resets, filters, sorts, and toggles favorites', async () => {
     const { container } = await renderClient(<OpenSlidesApp />);
     await flush();
-    expect(openCardCount(container)).toBe(16);
+    expect(openCardCount(container)).toBe(templates.length);
 
     const search = container.querySelector<HTMLInputElement>(
       'input[placeholder^="Try pitch"]'
@@ -134,7 +134,13 @@ describe('OpenSlidesApp interactions', () => {
     expect(container.textContent).toContain('No templates found');
 
     await click(buttonByText(container, 'Reset filters'));
-    expect(openCardCount(container)).toBe(16);
+    expect(openCardCount(container)).toBe(templates.length);
+
+    await changeValue(search!, 'webinar');
+    expect(openCardCount(container)).toBe(1);
+    expect(container.textContent).toContain('Spectrum Core');
+    await changeValue(search!, '');
+    expect(openCardCount(container)).toBe(templates.length);
 
     const favoriteButton = container.querySelector<HTMLButtonElement>(
       'button[aria-label^="Save "]'
@@ -152,19 +158,19 @@ describe('OpenSlidesApp interactions', () => {
     await click(buttonByText(container, 'Favorites'));
     expect(openCardCount(container)).toBe(1);
     await click(buttonByText(container, 'Favorites'));
-    expect(openCardCount(container)).toBe(16);
+    expect(openCardCount(container)).toBe(templates.length);
 
     await click(buttonByText(container, 'Pitch'));
-    expect(openCardCount(container)).toBeLessThan(16);
+    expect(openCardCount(container)).toBeLessThan(templates.length);
     await click(buttonByText(container, 'All'));
-    expect(openCardCount(container)).toBe(16);
+    expect(openCardCount(container)).toBe(templates.length);
 
     const sort = container.querySelector<HTMLSelectElement>('select');
     expect(sort).not.toBeNull();
     await changeValue(sort!, 'name');
     await changeValue(sort!, 'slides');
     await changeValue(sort!, 'popular');
-    expect(openCardCount(container)).toBe(16);
+    expect(openCardCount(container)).toBe(templates.length);
     expect(favoriteLabel).toContain('Save');
   });
 
@@ -187,13 +193,13 @@ describe('OpenSlidesApp interactions', () => {
 
   it('restores a shareable template link and tolerates malformed favorites', async () => {
     localStorage.setItem('open-slides-favorites', '{broken json');
-    window.history.replaceState(null, '', '/?template=aurora-pitch');
+    window.history.replaceState(null, '', '/?template=spectrum-core');
     const { container } = await renderClient(<OpenSlidesApp />);
     await flush();
     await flush();
 
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
-    expect(container.textContent).toContain('Aurora Pitch');
+    expect(container.textContent).toContain('Spectrum Core');
   });
 });
 
@@ -252,12 +258,18 @@ describe('TemplateDetail interactions', () => {
     expect(swatch).not.toBeNull();
     await click(swatch!);
 
+    const variant = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Use Meridian Business theme"]'
+    );
+    expect(variant).not.toBeNull();
+    await click(variant!);
+
     const font = container.querySelector<HTMLSelectElement>('#font-choice');
     expect(font).not.toBeNull();
     await changeValue(font!, font!.options[1].value);
 
     const company = container.querySelector<HTMLInputElement>(
-      'input[placeholder="Aurora Labs"]'
+      'input[placeholder="Northstar Studio"]'
     );
     expect(company).not.toBeNull();
     await changeValue(company!, 'Interaction Co');
@@ -266,7 +278,10 @@ describe('TemplateDetail interactions', () => {
     await click(buttonByText(container, 'Download PowerPoint'));
     expect(onDownload).toHaveBeenCalledWith(
       templates[0],
-      expect.objectContaining({ company: 'Interaction Co' })
+      expect.objectContaining({
+        company: 'Interaction Co',
+        themeId: 'meridian-business',
+      })
     );
 
     await click(buttonByText(container, 'Download + open Google Slides'));
@@ -289,14 +304,14 @@ describe('TemplateDetail interactions', () => {
 
     await click(buttonByText(container, 'Share'));
     expect(writeText).toHaveBeenCalledWith(
-      expect.stringContaining('?template=aurora-pitch')
+      expect.stringContaining('?template=spectrum-core')
     );
     expect(container.textContent).toContain('Copied');
 
     await click(
       container.querySelector('button[aria-label="Toggle favorite"]')!
     );
-    expect(onToggleFavorite).toHaveBeenCalledWith('aurora-pitch');
+    expect(onToggleFavorite).toHaveBeenCalledWith('spectrum-core');
 
     await click(
       container.querySelector('button[aria-label="Close template preview"]')!
@@ -317,7 +332,7 @@ describe('TemplateDetail interactions', () => {
     await flush();
     expect(prompt).toHaveBeenCalledWith(
       'Copy template link',
-      expect.stringContaining('?template=aurora-pitch')
+      expect.stringContaining('?template=spectrum-core')
     );
 
     const backdrop = container.querySelector('[role="presentation"]');

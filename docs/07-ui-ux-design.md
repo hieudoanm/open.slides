@@ -46,7 +46,7 @@ The modal is the central workspace:
 
 - header metadata, share, favorite, and close controls;
 - export actions and Google Slides instructions;
-- accent and typography controls;
+- visual identity/theme-variant, accent, and typography controls;
 - optional copy overrides;
 - slide-type inventory;
 - full-size active slide;

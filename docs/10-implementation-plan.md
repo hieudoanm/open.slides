@@ -41,6 +41,15 @@ local-first scope.
 - GitHub issue and pull-request templates.
 - Code ownership, contributors, funding, and code-of-conduct files.
 
+### Phase 5 — Catalog consolidation and structural differentiation
+
+- Consolidated the sixteen recolored narrative decks into Spectrum Core.
+- Added a sixteen-identity theme switcher backed by `themeVariants` and
+  `themeId` customization.
+- Added ten structurally distinct specialist template systems.
+- Added fourteen specialist slide types with matching HTML and PowerPoint
+  renderers, producing 11 systems and 121 slides total.
+
 ## Controlled future work
 
 Future work may be accepted only when it preserves the static/local-first

@@ -90,6 +90,21 @@ describe('resolveTheme', () => {
     expect(theme.font).toBe('Arial, sans-serif');
     expect(theme.displayFont).toBe('Georgia, serif');
   });
+
+  it('selects a named visual theme variant before applying overrides', () => {
+    const template = templates[0];
+    const variant = template.themeVariants?.find(
+      (item) => item.id === 'noir-keynote'
+    );
+    expect(variant).toBeTruthy();
+    const theme = resolveTheme(template, {
+      themeId: 'noir-keynote',
+      accent: '#123456',
+    });
+    expect(theme.background).toBe(variant?.theme.background);
+    expect(theme.displayFont).toBe(variant?.theme.displayFont);
+    expect(theme.accent).toBe('#123456');
+  });
 });
 
 describe('downloadTemplate', () => {
@@ -177,12 +192,26 @@ describe('downloadTemplate', () => {
           title:
             'A very long sparse closing title that crosses the fifty-eight character typography threshold',
         },
+        { type: 'poster', title: 'Sparse poster' },
+        { type: 'section', title: 'Sparse section' },
+        { type: 'editorial', title: 'Sparse editorial' },
+        { type: 'spotlight', title: 'Sparse spotlight' },
+        { type: 'dashboard', title: 'Sparse dashboard' },
+        { type: 'funnel', title: 'Sparse funnel' },
+        { type: 'lanes', title: 'Sparse lanes' },
+        { type: 'kanban', title: 'Sparse kanban' },
+        { type: 'storyboard', title: 'Sparse storyboard' },
+        { type: 'gallery', title: 'Sparse gallery' },
+        { type: 'radial', title: 'Sparse radial' },
+        { type: 'memo', title: 'Sparse memo' },
+        { type: 'schedule', title: 'Sparse schedule' },
+        { type: 'checklist', title: 'Sparse checklist' },
       ],
     };
 
     await downloadTemplate(sparse);
     const pptx = pptxHarness.instances[0];
-    expect(pptx.slides).toHaveLength(11);
+    expect(pptx.slides).toHaveLength(25);
     const quoteTexts = pptx.slides[9].addText.mock.calls.map((call) => call[0]);
     expect(quoteTexts).toContain('Fallback quote title');
     for (const slide of pptx.slides) {

@@ -278,6 +278,321 @@ export default function SlidePreview({
             <span className="closing-cta">Make it yours</span>
           </div>
         );
+      case 'poster': {
+        const variant = spec.posterVariant ?? 'card';
+        return (
+          <div className={`slide-layout poster-layout poster-${variant}`}>
+            <div className="poster-copy">
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h1>{spec.title}</h1>
+              <p>{spec.subtitle}</p>
+              <div>
+                {spec.bullets?.slice(0, 2).map((bullet) => (
+                  <strong key={bullet}>{bullet}</strong>
+                ))}
+              </div>
+            </div>
+            {variant !== 'centered' && (
+              <aside className="poster-visual">
+                <VisualCard label={spec.visualLabel} />
+                {variant === 'mosaic' && (
+                  <>
+                    <i />
+                    <i />
+                  </>
+                )}
+              </aside>
+            )}
+          </div>
+        );
+      }
+      case 'section': {
+        const sectionNumber = (
+          spec.eyebrow?.match(/\d+/)?.[0] ?? String(index + 1)
+        ).padStart(2, '0');
+        return (
+          <div className="slide-layout section-layout">
+            <strong>{sectionNumber}</strong>
+            <div>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+              <p>{spec.subtitle}</p>
+              <ul>
+                {spec.bullets?.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+      }
+      case 'editorial':
+        return (
+          <div className="slide-layout editorial-layout">
+            <article>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+              <p>{spec.subtitle}</p>
+            </article>
+            <aside>
+              <VisualCard label={spec.visualLabel} />
+            </aside>
+            <footer>
+              {spec.bullets?.slice(0, 3).map((bullet, bulletIndex) => (
+                <p key={bullet}>
+                  <b>{String(bulletIndex + 1).padStart(2, '0')}</b>
+                  {bullet}
+                </p>
+              ))}
+            </footer>
+          </div>
+        );
+      case 'spotlight':
+        return (
+          <div className="slide-layout spotlight-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div className="spotlight-hero">
+              <strong>{spec.stats?.[0]?.value}</strong>
+              <span>{spec.stats?.[0]?.label}</span>
+              <p>{spec.stats?.[0]?.detail}</p>
+            </div>
+            <div className="spotlight-support">
+              {spec.stats?.slice(1).map((item) => (
+                <article key={item.label}>
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'dashboard':
+        return (
+          <div className="slide-layout dashboard-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div className="dashboard-kpis">
+              {spec.stats?.slice(0, 3).map((item, itemIndex) => (
+                <article key={item.label}>
+                  <small>{item.label}</small>
+                  <strong className={itemIndex === 1 ? 'alt' : ''}>
+                    {item.value}
+                  </strong>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+            <div className="dashboard-lower">
+              <div className="dashboard-chart" aria-hidden="true">
+                {[42, 58, 46, 70, 52, 78, 64, 88, 73, 96].map((height) => (
+                  <span key={height} style={{ height: `${height}%` }} />
+                ))}
+              </div>
+              <div className="dashboard-panels">
+                {spec.columns?.slice(0, 3).map((item) => (
+                  <article
+                    key={item.title}
+                    className={item.highlight ? 'highlight' : ''}>
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 'funnel':
+        return (
+          <div className="slide-layout funnel-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div className="funnel-steps">
+              {spec.steps?.map((item, itemIndex) => (
+                <article
+                  key={item.title}
+                  style={{ width: `${100 - itemIndex * 8}%` }}>
+                  <b>{itemIndex + 1}</b>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+                  </div>
+                  <span>{String(itemIndex + 1).padStart(2, '0')}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'lanes':
+        return (
+          <div className="slide-layout lanes-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.columns?.map((item, itemIndex) => (
+                <article
+                  key={item.title}
+                  className={item.highlight ? 'highlight' : ''}>
+                  <b>{String(itemIndex + 1).padStart(2, '0')}</b>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'kanban':
+        return (
+          <div className="slide-layout kanban-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.steps?.map((item, itemIndex) => (
+                <article key={item.title}>
+                  <header>
+                    <b>{itemIndex + 1}</b>
+                    <h3>{item.title}</h3>
+                  </header>
+                  <p>{item.detail}</p>
+                  <span />
+                  <span />
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'storyboard':
+        return (
+          <div className="slide-layout storyboard-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.steps?.slice(0, 3).map((item, itemIndex) => (
+                <article key={item.title}>
+                  <div className="storyboard-frame">
+                    <i />
+                    <b>{itemIndex + 1}</b>
+                    <span />
+                    <span />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'gallery':
+        return (
+          <div className="slide-layout gallery-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.columns?.slice(0, 4).map((item, itemIndex) => (
+                <article
+                  key={item.title}
+                  className={`tile-${itemIndex + 1} ${item.highlight ? 'highlight' : ''}`}>
+                  <div>
+                    <i />
+                    <span />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'radial':
+        return (
+          <div className="slide-layout radial-layout">
+            <div className="radial-core">
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </div>
+            <div className="radial-nodes">
+              {spec.columns?.slice(0, 4).map((item) => (
+                <article
+                  key={item.title}
+                  className={item.highlight ? 'highlight' : ''}>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'memo':
+        return (
+          <div className="slide-layout memo-layout">
+            <header>
+              <span>{spec.eyebrow}</span>
+              <span>Open Slides briefing</span>
+            </header>
+            <h2>{spec.title}</h2>
+            <p className="memo-subtitle">{spec.subtitle}</p>
+            <div>
+              {spec.bullets?.map((bullet, bulletIndex) => (
+                <article key={bullet}>
+                  <b>{String(bulletIndex + 1).padStart(2, '0')}</b>
+                  <p>{bullet}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'schedule':
+        return (
+          <div className="slide-layout schedule-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.steps?.map((item, itemIndex) => (
+                <article key={item.title}>
+                  <b>{String(itemIndex + 1).padStart(2, '0')}</b>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      case 'checklist':
+        return (
+          <div className="slide-layout checklist-layout">
+            <header>
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+            </header>
+            <div>
+              {spec.bullets?.map((bullet) => (
+                <article key={bullet}>
+                  <b>✓</b>
+                  <p>{bullet}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
       default:
         return null;
     }

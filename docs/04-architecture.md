@@ -3,7 +3,7 @@
 ## System shape
 
 ```text
-packages/landing/src/data/templates.ts
+packages/landing/src/data/
         │ typed canonical template catalog
         ▼
 OpenSlidesApp ─► search/filter/sort/favorites/deep links
@@ -43,6 +43,11 @@ client components, but all data is bundled at build time. The same typed
 The HTML renderer uses ordinary React markup plus custom CSS. Slide internals
 scale with container-query units (`cqw`), preserving a 16:9 presentation
 proportional system at card, thumbnail, and full-preview sizes.
+
+The catalog is split by responsibility: `templates.ts` owns the legacy visual
+identities consolidated into Spectrum Core, while `specialized-templates.ts`
+owns structurally distinct specialist decks. Both are compiled into one typed
+catalog export.
 
 The PowerPoint renderer translates the same slide specifications into absolute
 13.333×7.5 inch PowerPoint coordinates. It creates editable text boxes and

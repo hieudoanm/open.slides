@@ -66,7 +66,7 @@ Do not edit generated PNG/ICO files directly.
 
 - **Site rollback:** revert the offending commit and push; Pages redeploys the
   previous static export.
-- **Template rollback:** restore the prior `templates.ts` catalog data and
+- **Template rollback:** restore the prior `src/data/` catalog modules and
   rerun tests/build.
 - **Asset rollback:** restore prior canonical SVGs and rerun synchronization.
 - **CI rollback:** because deployment is static and atomic, no database or

@@ -24,11 +24,14 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
 - `src/components/TemplateDetail.tsx` — slide navigation, visual/copy
   customization, sharing, and export actions.
 - `src/components/SlidePreview.tsx` — container-query slide renderer.
-- `src/data/templates.ts` — 16 template systems and 176 slide specifications.
+- `src/data/templates.ts` — Spectrum Core and sixteen consolidated visual
+  identities.
+- `src/data/specialized-templates.ts` — ten structurally distinct specialist
+  template systems.
 - `src/lib/pptx.ts` — client-side pptxgenjs deck generation.
 - `src/lib/customize.ts` — copy personalization primitives.
 - `e2e/screenshots.mjs` — production static-export screenshot smoke test.
-- `screenshots/templates/` — canonical 16:9 cover artwork for all 16 templates.
+- `screenshots/templates/` — canonical 16:9 cover artwork for all 11 templates.
 
 ## Conventions
 
@@ -39,7 +42,10 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
 - Use Tailwind/daisyUI for application chrome. The custom slide-preview CSS is
   intentional because exact 16:9 typography scales with container-query units.
 - Keep template narratives complete: opening, context, recommendation, proof,
-  roadmap, ownership, customer voice, and next step.
+  roadmap, ownership, audience voice, and next step.
+- Do not add recolored copies as separate templates. Use Spectrum Core theme
+  variants for pure visual identities and create specialist templates only when
+  their slide architecture and narrative structure are genuinely different.
 
 ## Validation
 

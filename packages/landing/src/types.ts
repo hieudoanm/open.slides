@@ -64,7 +64,24 @@ export type SlideType =
   | 'quote'
   | 'team'
   | 'matrix'
-  | 'closing';
+  | 'closing'
+  | 'poster'
+  | 'section'
+  | 'editorial'
+  | 'spotlight'
+  | 'dashboard'
+  | 'funnel'
+  | 'lanes'
+  | 'kanban'
+  | 'storyboard'
+  | 'gallery'
+  | 'radial'
+  | 'memo'
+  | 'schedule'
+  | 'checklist';
+
+export type PosterVariant =
+  'card' | 'centered' | 'cinematic' | 'split' | 'banner' | 'mosaic' | 'stacked';
 
 export interface SlideSpec {
   type: SlideType;
@@ -79,6 +96,7 @@ export interface SlideSpec {
   quoteBy?: string;
   notes?: string;
   visualLabel?: string;
+  posterVariant?: PosterVariant;
 }
 
 export interface DeckContent {
@@ -93,6 +111,13 @@ export interface DeckContent {
   callToAction: string;
 }
 
+export interface ThemeVariant {
+  id: string;
+  name: string;
+  description: string;
+  theme: Theme;
+}
+
 export interface SlideTemplate {
   id: string;
   name: string;
@@ -105,11 +130,13 @@ export interface SlideTemplate {
   popularity: number;
   featured?: boolean;
   theme: Theme;
+  themeVariants?: ThemeVariant[];
   content: DeckContent;
   slides: SlideSpec[];
 }
 
 export interface TemplateCustomization {
+  themeId?: string;
   accent?: string;
   font?: string;
   displayFont?: string;

@@ -73,6 +73,10 @@ export default function OpenSlidesApp() {
           template.category,
           template.tone,
           ...template.useCases,
+          ...(template.themeVariants?.flatMap((variant) => [
+            variant.name,
+            variant.description,
+          ]) ?? []),
         ]
           .join(' ')
           .toLowerCase()

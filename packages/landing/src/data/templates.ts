@@ -5,6 +5,7 @@ import type {
   SlideTemplate,
   Theme,
 } from '@/types';
+import { specializedTemplates } from './specialized-templates';
 
 const fontStack = (font: string) => `${font}, Inter, Arial, sans-serif`;
 
@@ -943,7 +944,60 @@ const seeds: TemplateSeed[] = [
   },
 ];
 
-export const templates: SlideTemplate[] = seeds.map(seed);
+const spectrumCoreContent: DeckContent = {
+  company: 'Northstar Studio',
+  product: 'The universal presentation that moves a decision forward',
+  audience: 'teams, leaders, customers, partners, and investors',
+  problem:
+    'Important presentations often begin with a blank canvas or a visually attractive template that has no narrative structure.',
+  solution:
+    'A complete decision narrative that connects context, evidence, recommendation, execution, ownership, proof, and next action.',
+  differentiator:
+    'One reusable narrative architecture with sixteen distinct visual identities.',
+  proof:
+    'The structure gave the team a clear story before they spent time on visual polish.',
+  opportunity: 'A faster path from blank page to decision-ready presentation.',
+  callToAction: 'Choose the decision, owner, and next checkpoint',
+};
+
+const spectrumCore: SlideTemplate = {
+  ...seed(
+    {
+      ...seeds[0],
+      id: 'spectrum-core',
+      name: 'Spectrum Core',
+      tagline:
+        'One universal narrative system with sixteen switchable visual identities.',
+      description:
+        'The consolidated version of the original color-variant decks: one complete narrative architecture for pitches, reviews, proposals, and updates, with a theme switcher covering sixteen distinct visual systems.',
+      category: 'Business',
+      useCases: [
+        'Investor pitch',
+        'Business review',
+        'Proposal',
+        'Keynote',
+        'General presentation',
+      ],
+      tone: 'Flexible, structured, polished',
+      difficulty: 'Starter',
+      popularity: 100,
+      featured: true,
+      content: spectrumCoreContent,
+    },
+    0
+  ),
+  themeVariants: seeds.map((item) => ({
+    id: item.id,
+    name: item.name,
+    description: item.tagline,
+    theme: item.theme,
+  })),
+};
+
+export const templates: SlideTemplate[] = [
+  spectrumCore,
+  ...specializedTemplates,
+];
 
 export const categories = Array.from(
   new Set(templates.map((template) => template.category))
