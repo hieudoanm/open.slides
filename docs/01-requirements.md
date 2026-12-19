@@ -1,0 +1,57 @@
+# 01 — Requirements
+
+## Functional requirements
+
+- **FR-1** Render a library of 16 complete presentation template systems.
+- **FR-2** Provide at least 10 editable slides per template; the current
+  catalog standard is 11 slides per template.
+- **FR-3** Render scaled slide previews for covers, agendas, problem/solution
+  narratives, statistics, processes, timelines, comparisons, matrices, teams,
+  quotes, and closing slides.
+- **FR-4** Support search across template names, taglines, descriptions,
+  categories, tone, and use cases.
+- **FR-5** Support category filtering, popularity/name/slide-count sorting,
+  and an empty-result reset path.
+- **FR-6** Allow users to save favorite templates in browser `localStorage`
+  and filter to favorites.
+- **FR-7** Open a detail modal showing the active slide, all thumbnails,
+  slide-type inventory, navigation controls, and template metadata.
+- **FR-8** Support previous/next buttons, thumbnail selection, slide-type
+  selection, Escape close, and ArrowLeft/ArrowRight slide navigation.
+- **FR-9** Generate shareable `?template=<id>` links and restore the linked
+  template when the application loads.
+- **FR-10** Allow accent-color and font-personality customization before
+  export.
+- **FR-11** Allow company/brand, presentation title/product, audience, and
+  closing-ask copy overrides before export.
+- **FR-12** Reflect customization immediately in the preview.
+- **FR-13** Generate a valid editable `.pptx` locally in the browser with
+  slide objects, visual motifs, footers, and speaker notes.
+- **FR-14** Lazy-load `pptxgenjs` only when export is requested.
+- **FR-15** Provide a Google Slides path that downloads the `.pptx`, opens
+  Google Slides in another tab, and explains the import steps.
+- **FR-16** Provide static metadata routes and files: sitemap, robots,
+  humans, llms, favicon, logo, and Open Graph artwork.
+- **FR-17** CI must typecheck, lint, run coverage-enforced tests, build the
+  static export, and deploy the Pages artifact on `master`.
+
+## Non-functional requirements
+
+- **NFR-1** The production site must be a static export; no runtime server,
+  API route, database, account system, or serverless function is permitted.
+- **NFR-2** User-entered customization copy must not leave the browser.
+- **NFR-3** The first render must not depend on `pptxgenjs`; export code is
+  dynamically imported.
+- **NFR-4** The UI must remain responsive at mobile widths without horizontal
+  page overflow.
+- **NFR-5** Interactive controls must have accessible names or visible labels.
+- **NFR-6** Slide text must use contrast-aware colors, including text drawn on
+  accent shapes.
+- **NFR-7** Coverage must remain at or above 80% for statements, branches,
+  functions, and lines.
+- **NFR-8** Dependencies must be lockfile-controlled; do not weaken supply
+  chain or release-age controls to resolve build failures.
+- **NFR-9** Visual assets must be generated from canonical SVG sources rather
+  than edited as binary files.
+- **NFR-10** Production asset paths must remain compatible with the
+  `/open.slides` GitHub Pages base path.

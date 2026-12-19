@@ -1,0 +1,16 @@
+packages:
+  - 'packages/**'
+  - '!packages/**/out/**'
+  - '!packages/**/.next/**'
+  - '!packages/**/dist/**'
+
+minimumReleaseAge: 0
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+
+overrides:
+  image-size: 2.3.0

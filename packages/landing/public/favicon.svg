@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Open Slides">
+  <rect width="96" height="96" rx="20" fill="#111827"/>
+  <g transform="translate(12 12) scale(1.125)">
+    <rect x="12" y="15" width="40" height="27" rx="4" fill="#7c5cff"/>
+    <rect x="18" y="21" width="20" height="4" rx="2" fill="#fff" opacity=".95"/>
+    <rect x="18" y="29" width="28" height="3" rx="1.5" fill="#fff" opacity=".65"/>
+    <rect x="27" y="46" width="10" height="5" rx="1.5" fill="#20e3b2"/>
+    <rect x="22" y="51" width="20" height="3" rx="1.5" fill="#20e3b2" opacity=".72"/>
+  </g>
+</svg>

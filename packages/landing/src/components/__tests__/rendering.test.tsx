@@ -1,0 +1,173 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import OpenSlidesApp from '@/components/OpenSlidesApp';
+import SlidePreview from '@/components/SlidePreview';
+import TemplateCard from '@/components/TemplateCard';
+import TemplateDetail from '@/components/TemplateDetail';
+import Footer from '@/components/molecules/Footer';
+import Navbar from '@/components/molecules/Navbar';
+import ThemeToggle, {
+  DARK_THEME,
+  LIGHT_THEME,
+  THEME_STORAGE_KEY,
+} from '@/components/molecules/ThemeToggle';
+import { templates } from '@/data/templates';
+
+describe('OpenSlidesApp static rendering', () => {
+  it('renders the complete template library and marketing sections', () => {
+    const html = renderToStaticMarkup(<OpenSlidesApp />);
+    expect(html).toContain(
+      'Presentation templates ready before your coffee is.'
+    );
+    expect(html).toContain('Pick a deck system, not a blank slide.');
+    expect(html).toContain('From template to presentation in three steps.');
+    expect(html).toContain('Built for fast, practical reuse.');
+    expect(html).toContain('Aurora Pitch');
+    expect(html).toContain('Haven Nonprofit');
+    expect((html.match(/Open template/g) ?? []).length).toBeGreaterThanOrEqual(
+      16
+    );
+    expect(html).toContain('176');
+  });
+});
+
+describe('SlidePreview rendering', () => {
+  it('renders every slide type, motif, and visual treatment in the catalogue', () => {
+    const html = renderToStaticMarkup(
+      <>
+        {templates.map((template) =>
+          template.slides.map((slide, index) => (
+            <SlidePreview
+              key={`${template.id}-${index}`}
+              spec={slide}
+              theme={template.theme}
+              index={index}
+              compact={index % 2 === 0}
+            />
+          ))
+        )}
+      </>
+    );
+
+    for (const template of templates) {
+      expect(html).toContain(template.slides[0].title);
+    }
+    expect(html).toContain('Ready to customize');
+    expect(html).toContain('Make it yours');
+    expect(html).toContain('Open Slides');
+    expect((html.match(/slide-preview/g) ?? []).length).toBeGreaterThanOrEqual(
+      176
+    );
+  });
+
+  it('renders dark and light accent contrast correctly', () => {
+    const darkTemplate =
+      templates.find((template) => template.theme.dark) ?? templates[0];
+    const lightTemplate =
+      templates.find((template) => !template.theme.dark) ?? templates[0];
+    const html = renderToStaticMarkup(
+      <>
+        <SlidePreview
+          spec={darkTemplate.slides[0]}
+          theme={darkTemplate.theme}
+        />
+        <SlidePreview
+          spec={lightTemplate.slides[0]}
+          theme={lightTemplate.theme}
+          compact
+        />
+      </>
+    );
+    expect(html).toContain('--slide-on-accent');
+    expect(html).toContain('slide-preview compact');
+  });
+});
+
+describe('template cards and detail panels', () => {
+  it('renders favorite and non-favorite card states', () => {
+    const template = templates[0];
+    const html = renderToStaticMarkup(
+      <>
+        <TemplateCard
+          template={template}
+          favorite={false}
+          onOpen={vi.fn()}
+          onToggleFavorite={vi.fn()}
+        />
+        <TemplateCard
+          template={template}
+          favorite
+          onOpen={vi.fn()}
+          onToggleFavorite={vi.fn()}
+        />
+      </>
+    );
+    expect(html).toContain('Aurora Pitch');
+    expect(html).toContain('Save Aurora Pitch to favorites');
+    expect(html).toContain('Remove Aurora Pitch from favorites');
+    expect(html).toContain('11 slides');
+  });
+
+  it('renders the detail modal controls, thumbnails, and customization inputs', () => {
+    const template = templates[0];
+    const html = renderToStaticMarkup(
+      <TemplateDetail
+        template={template}
+        favorite={false}
+        onClose={vi.fn()}
+        onToggleFavorite={vi.fn()}
+        onDownload={vi.fn()}
+      />
+    );
+    expect(html).toContain('Download PowerPoint');
+    expect(html).toContain('Download + open Google Slides');
+    expect(html).toContain('Visual identity');
+    expect(html).toContain('Make it yours');
+    expect(html).toContain('Brand / company');
+    expect(html).toContain('Closing ask');
+    expect(html).toContain('01 cover');
+    expect(html).toContain('11 / 11'.replace('11', '1'));
+    expect((html.match(/Show slide/g) ?? []).length).toBe(11);
+  });
+
+  it('renders a second template flavor including matrix prioritization', () => {
+    const template = templates[1];
+    const html = renderToStaticMarkup(
+      <TemplateDetail
+        template={template}
+        favorite
+        onClose={vi.fn()}
+        onToggleFavorite={vi.fn()}
+        onDownload={vi.fn()}
+      />
+    );
+    expect(html).toContain(template.name);
+    expect(html).toContain('matrix');
+    expect(html).toContain('btn-warning');
+  });
+});
+
+describe('shared molecules', () => {
+  it('renders navbar, footer, and theme toggle', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <Navbar />
+        <ThemeToggle className="custom-class" />
+        <Footer />
+      </>
+    );
+    expect(html).toContain('Open Slides');
+    expect(html).toContain('Templates');
+    expect(html).toContain('Workflow');
+    expect(html).toContain('FAQ');
+    expect(html).toContain('Toggle dark mode');
+    expect(html).toContain('custom-class');
+    expect(html).toContain('No account or upload required');
+  });
+
+  it('exposes theme constants', () => {
+    expect(THEME_STORAGE_KEY).toBe('open-slides-theme');
+    expect(LIGHT_THEME).toBe('open-slides-light');
+    expect(DARK_THEME).toBe('open-slides-dark');
+  });
+});

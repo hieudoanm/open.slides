@@ -1,0 +1,10 @@
+# Open Slides
+
+Ready-to-use presentation template systems for PowerPoint and Google Slides.
+
+- Static site: packages/landing (Next.js, Tailwind CSS, daisyUI)
+- Deck generation: browser-local pptxgenjs export; no upload or account required
+- Template library: 16 complete narrative systems with 176 editable slides
+- Screenshots: packages/landing/screenshots/templates/
+- Brand assets: assets/ (canonical SVG sources and generated media)
+- Repository: https://github.com/hieudoanm/open.slides
