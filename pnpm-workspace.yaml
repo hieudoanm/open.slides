@@ -13,4 +13,4 @@ allowBuilds:
   unrs-resolver: false
 
 overrides:
-  image-size: 2.3.0
+  image-size: 2.4.0
