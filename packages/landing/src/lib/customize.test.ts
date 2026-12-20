@@ -2,21 +2,22 @@ import { describe, expect, it } from 'vitest';
 
 import { templates } from '@/data/templates';
 import { hasContentCustomization, personalizeTemplate } from '@/lib/customize';
+import { decodeAdaptiveLayout } from '@/lib/layout';
 
 describe('template catalog', () => {
-  it('contains one consolidated core system and ten specialized layout systems', () => {
-    expect(templates).toHaveLength(11);
-    expect(new Set(templates.map((template) => template.id)).size).toBe(11);
+  it('contains thirty-two semantically distinct template systems', () => {
+    expect(templates).toHaveLength(32);
+    expect(new Set(templates.map((template) => template.id)).size).toBe(32);
     expect(templates[0].id).toBe('spectrum-core');
     expect(templates[0].themeVariants).toHaveLength(16);
   });
 
-  it('ships 121 editable slides with required presentation copy', () => {
+  it('ships 1,024 editable slides with required presentation copy', () => {
     expect(
       templates.reduce((count, template) => count + template.slides.length, 0)
-    ).toBe(121);
+    ).toBe(1024);
     for (const template of templates) {
-      expect(template.slides.length).toBeGreaterThanOrEqual(10);
+      expect(template.slides).toHaveLength(32);
       expect(template.theme.accent).toMatch(/^#?[0-9a-f]{6}$/i);
       for (const slide of template.slides) {
         expect(slide.title.trim()).not.toBe('');
@@ -25,18 +26,28 @@ describe('template catalog', () => {
     }
   });
 
-  it('keeps every template structurally distinct and covers the new layout types', () => {
-    const sequences = templates.map((template) =>
-      template.slides.map((slide) => slide.type).join('|')
+  it('assigns 1,024 unique layout identities and every semantic type in each deck', () => {
+    const layoutIds = templates.flatMap((template) =>
+      template.slides.map((slide) => slide.layoutId)
     );
-    expect(new Set(sequences).size).toBe(templates.length);
+    expect(new Set(layoutIds).size).toBe(1024);
+    expect(Math.min(...layoutIds.map((id) => id ?? 0))).toBe(0);
+    expect(Math.max(...layoutIds.map((id) => id ?? 0))).toBe(1023);
 
-    const specializedTypes = new Set(
-      templates
-        .slice(1)
-        .flatMap((template) => template.slides.map((slide) => slide.type))
-    );
-    const structuralTypes = [
+    const semanticTypes = [
+      'cover',
+      'agenda',
+      'problem',
+      'solution',
+      'split',
+      'stats',
+      'process',
+      'timeline',
+      'comparison',
+      'quote',
+      'team',
+      'matrix',
+      'closing',
       'poster',
       'section',
       'editorial',
@@ -51,18 +62,41 @@ describe('template catalog', () => {
       'memo',
       'schedule',
       'checklist',
+      'framework',
+      'risk',
+      'resources',
+      'scorecard',
+      'decision',
     ] as const;
-    for (const type of structuralTypes) {
-      expect(specializedTypes.has(type)).toBe(true);
+
+    for (const template of templates) {
+      const decoded = template.slides.map((slide) =>
+        decodeAdaptiveLayout(slide.layoutId)
+      );
+      for (let arrangement = 0; arrangement < 8; arrangement += 1) {
+        expect(
+          decoded.filter((layout) => layout.arrangementIndex === arrangement)
+        ).toHaveLength(4);
+      }
+      for (const [dimension, size, expected] of [
+        ['alignment', 4, 8],
+        ['density', 4, 8],
+        ['emphasis', 4, 8],
+      ] as const) {
+        for (let value = 0; value < size; value += 1) {
+          expect(
+            decoded.filter((layout) => layout[dimension] === value)
+          ).toHaveLength(expected);
+        }
+      }
+      expect(decoded.filter((layout) => layout.reversed)).toHaveLength(16);
     }
 
-    const posterVariants = templates
-      .slice(1)
-      .flatMap((template) => template.slides)
-      .filter((slide) => slide.type === 'poster')
-      .map((slide) => slide.posterVariant ?? 'card');
-    expect(posterVariants).toHaveLength(7);
-    expect(new Set(posterVariants).size).toBe(7);
+    for (const template of templates) {
+      const types = template.slides.map((slide) => slide.type);
+      expect(new Set(types).size).toBe(32);
+      expect([...types].sort()).toEqual([...semanticTypes].sort());
+    }
   });
 });
 

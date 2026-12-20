@@ -78,13 +78,19 @@ export type SlideType =
   | 'radial'
   | 'memo'
   | 'schedule'
-  | 'checklist';
+  | 'checklist'
+  | 'framework'
+  | 'risk'
+  | 'resources'
+  | 'scorecard'
+  | 'decision';
 
 export type PosterVariant =
   'card' | 'centered' | 'cinematic' | 'split' | 'banner' | 'mosaic' | 'stacked';
 
 export interface SlideSpec {
   type: SlideType;
+  layoutId?: number;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -103,6 +109,7 @@ export interface DeckContent {
   company: string;
   product: string;
   audience: string;
+  domain?: string;
   problem: string;
   solution: string;
   differentiator: string;

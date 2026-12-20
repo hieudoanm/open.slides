@@ -2,14 +2,19 @@
 
 ## Functional requirements
 
-- **FR-1** Render a library of 11 complete presentation template systems.
-- **FR-2** Provide at least 10 editable slides per template; the current
-  catalog standard is 11 slides per template.
+- **FR-1** Render a library of 32 complete presentation template systems.
+- **FR-2** Provide exactly 32 editable slides per template, for 1,024 catalog
+  slides total.
 - **FR-3** Render scaled slide previews for the complete controlled slide-type
-  set: core narrative layouts plus poster, section, editorial, spotlight,
-  dashboard, funnel, lanes, kanban, storyboard, gallery, radial, memo,
-  schedule, and checklist layouts. Poster covers must use structurally distinct
-  variants rather than repeating one composition across specialist templates.
+  set: cover, agenda, problem, solution, split, stats, process, timeline,
+  comparison, quote, team, matrix, closing, poster, section, editorial,
+  spotlight, dashboard, funnel, lanes, kanban, storyboard, gallery, radial,
+  memo, schedule, checklist, framework, risk, resources, scorecard, and
+  decision. Every template must use each semantic type exactly once.
+- **FR-3a** Assign every catalog slide a unique `layoutId` from 0 through
+  1,023. The adaptive HTML and PowerPoint renderers must decode that identity
+  into arrangement, alignment, density, geometric emphasis, and
+  sequence-orientation dimensions rather than recoloring one shared composition.
 - **FR-4** Support search across template names, taglines, descriptions,
   categories, tone, use cases, and visual-identity variant names.
 - **FR-5** Support category filtering, popularity/name/slide-count sorting,
@@ -17,7 +22,7 @@
 - **FR-6** Allow users to save favorite templates in browser `localStorage`
   and filter to favorites.
 - **FR-7** Open a detail modal showing the active slide, all thumbnails,
-  slide-type inventory, navigation controls, and template metadata.
+  slide-type inventory for all 32 slides, navigation controls, and template metadata.
 - **FR-8** Support previous/next buttons, thumbnail selection, slide-type
   selection, Escape close, and ArrowLeft/ArrowRight slide navigation.
 - **FR-9** Generate shareable `?template=<id>` links and restore the linked

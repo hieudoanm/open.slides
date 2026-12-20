@@ -5,6 +5,7 @@ import type {
   SlideTemplate,
   Theme,
 } from '@/types';
+import { buildAdaptiveCatalog } from './adaptive-templates';
 import { specializedTemplates } from './specialized-templates';
 
 const fontStack = (font: string) => `${font}, Inter, Arial, sans-serif`;
@@ -994,10 +995,10 @@ const spectrumCore: SlideTemplate = {
   })),
 };
 
-export const templates: SlideTemplate[] = [
+export const templates: SlideTemplate[] = buildAdaptiveCatalog([
   spectrumCore,
   ...specializedTemplates,
-];
+]);
 
 export const categories = Array.from(
   new Set(templates.map((template) => template.category))

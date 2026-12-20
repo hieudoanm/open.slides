@@ -26,12 +26,16 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
 - `src/components/SlidePreview.tsx` — container-query slide renderer.
 - `src/data/templates.ts` — Spectrum Core and sixteen consolidated visual
   identities.
-- `src/data/specialized-templates.ts` — ten structurally distinct specialist
-  template systems.
+- `src/data/specialized-templates.ts` — original specialist metadata and copy
+  seeds.
+- `src/data/adaptive-templates.ts` — additional specialist blueprints and the
+  deterministic 32×32 adaptive catalog generator.
+- `src/lib/layout.ts` — shared arrangement/alignment/density/emphasis/sequence
+  decoder for the 1,024 unique layout identities.
 - `src/lib/pptx.ts` — client-side pptxgenjs deck generation.
 - `src/lib/customize.ts` — copy personalization primitives.
 - `e2e/screenshots.mjs` — production static-export screenshot smoke test.
-- `screenshots/templates/` — canonical 16:9 cover artwork for all 11 templates.
+- `screenshots/templates/` — canonical 16:9 cover artwork for all 32 templates.
 
 ## Conventions
 
@@ -43,9 +47,12 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
   intentional because exact 16:9 typography scales with container-query units.
 - Keep template narratives complete: opening, context, recommendation, proof,
   roadmap, ownership, audience voice, and next step.
+- Preserve the catalog invariants: 32 templates, exactly 32 slides per
+  template, every semantic slide type once per template, and 1,024 unique
+  `layoutId` values total.
 - Do not add recolored copies as separate templates. Use Spectrum Core theme
   variants for pure visual identities and create specialist templates only when
-  their slide architecture and narrative structure are genuinely different.
+  their narrative purpose is genuinely different.
 
 ## Validation
 

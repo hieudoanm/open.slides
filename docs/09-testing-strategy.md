@@ -7,7 +7,8 @@ run in jsdom where browser behaviour is required.
 
 Coverage expectations include:
 
-- template count, ID uniqueness, slide count, title, notes, and theme validity;
+- template count, ID uniqueness, per-template slide count, total slide count,
+  semantic-type coverage, unique layout identities, titles, notes, and theme validity;
 - copy replacement across top-level and nested slide content;
 - visual theme resolution, Spectrum Core variant selection, and typography
   precedence;
@@ -33,7 +34,7 @@ CI cannot regress below the threshold silently.
 
 The current suite intentionally tests the real catalog rather than only small
 fixtures. This catches broken template data, missing slide types, and export
-rendering regressions across all 121 slides.
+rendering regressions across all 1,024 slides.
 
 Run with:
 

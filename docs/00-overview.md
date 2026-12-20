@@ -28,23 +28,29 @@ Product vision and scope for Open Slides.
 
 ## Current catalog shape
 
-The catalog contains 11 template systems and 121 slides. Every template has 11
-slides, a complete visual theme, reusable content placeholders, speaker notes,
-and a narrative arc covering opening, context, recommendation, proof,
+The catalog contains 32 template systems and 1,024 slides. Every template has
+32 slides, a complete visual theme, reusable content placeholders, speaker
+notes, and a narrative arc covering opening, context, recommendation, proof,
 execution, ownership, audience voice, and next step.
 
 `Spectrum Core` is the consolidated universal narrative system. It preserves
 the original color-variant decks as sixteen switchable visual identities rather
-than pretending those recolors are separate templates. The other ten systems
-are structurally distinct specialist decks for editorial impact reporting,
-operating reviews, facilitated workshops, product launches, investor updates,
-training sessions, event production, campaigns, creative portfolios, and
-nonprofit missions.
+than pretending those recolors are separate templates. The other 31 systems
+are semantically distinct specialist decks spanning operating reviews,
+workshops, product, investors, training, events, campaigns, portfolios,
+nonprofit missions, sales pursuits, customer success, research, crisis
+response, hiring, onboarding, partnerships, product requirements, design,
+engineering, security, budget scenarios, board strategy, market entry,
+editorial operations, community activation, pricing, data quality, AI
+adoption, sustainability, and mobile app launches.
 
-Specialist decks use dedicated layout architectures such as poster covers,
-section dividers, editorial figure/copy spreads, metric spotlights, operating
-dashboards, funnels, ownership lanes, kanban boards, storyboards, gallery
-grids, radial systems, memos, schedules, and checklists.
+Slides are rendered through an adaptive layout engine. Each slide carries a
+unique `layoutId` from 0 through 1,023. The identity decodes into one of eight
+arrangement families plus independent alignment, density, geometric emphasis,
+and sequence-orientation dimensions, producing 1,024 distinct geometric layouts.
+Each template also uses all 32 controlled semantic slide types exactly once,
+so slide type communicates narrative purpose while `layoutId` controls visual
+composition.
 
 ## Product principles
 

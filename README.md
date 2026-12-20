@@ -6,9 +6,10 @@ Open Slides is a monorepo containing the Next.js landing/template application in
 
 ## Features
 
-- 11 complete presentation template systems with 121 editable slides total
+- 32 complete presentation template systems with 1,024 editable slides total
+- Every template contains 32 slides and every slide has a unique parameterized layout identity
 - Spectrum Core: one universal narrative system with 16 switchable visual identities
-- 10 structurally distinct specialist decks for reports, reviews, workshops, product, investors, training, events, campaigns, portfolios, and nonprofits
+- Specialist systems for sales, customer success, research, crisis response, hiring, onboarding, partnerships, product definition, design, engineering, security, finance, strategy, market entry, content, community, pricing, data quality, AI adoption, sustainability, and mobile launches
 - Live slide-by-slide previews with keyboard navigation
 - Real `.pptx` generation in the browser using pptxgenjs
 - Google Slides import guidance
@@ -24,7 +25,7 @@ The numbered product and engineering specification lives in [`docs/`](docs/READM
 ## Repository structure
 
 - `packages/landing/` — static Next.js template application
-- `packages/landing/src/data/` — canonical core themes and specialist template catalog
+- `packages/landing/src/data/` — canonical themes, specialist metadata, and the adaptive 1,024-layout catalog generator
 - `packages/landing/src/lib/` — personalization and browser-local `.pptx` export
 - `assets/` — canonical branding sources and synchronization scripts
 - `docs/` — normative product and engineering documentation

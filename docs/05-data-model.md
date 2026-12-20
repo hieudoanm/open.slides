@@ -56,8 +56,9 @@ currently exposes the sixteen legacy identities as variants.
 Every slide has a controlled `type` and `title`. Optional structured content
 includes:
 
+- `layoutId`, the required geometric identity for generated catalog slides;
 - `eyebrow`, `subtitle`, `quote`, `quoteBy`, `notes`, `visualLabel`, and
-  layout-specific variants such as `posterVariant`;
+  legacy layout-specific variants such as `posterVariant`;
 - `bullets` for concise narrative points;
 - `stats` with value, label, and optional detail;
 - `steps` with title and detail;
@@ -65,21 +66,31 @@ includes:
 
 Supported core types are `cover`, `agenda`, `problem`, `solution`, `split`,
 `stats`, `process`, `timeline`, `comparison`, `quote`, `team`, `matrix`, and
-`closing`. Specialist structural types are `poster`, `section`, `editorial`,
-`spotlight`, `dashboard`, `funnel`, `lanes`, `kanban`, `storyboard`, `gallery`,
-`radial`, `memo`, `schedule`, and `checklist`.
+`closing`. Structural and decision-system types are `poster`, `section`,
+`editorial`, `spotlight`, `dashboard`, `funnel`, `lanes`, `kanban`,
+`storyboard`, `gallery`, `radial`, `memo`, `schedule`, `checklist`,
+`framework`, `risk`, `resources`, `scorecard`, and `decision`.
 
-A template may reuse a slide type, but a specialist system must use those types
-to create a meaningfully different information architecture rather than acting
-as a recolored copy of Spectrum Core. Poster covers additionally support seven
-structural variants: `card`, `centered`, `cinematic`, `split`, `banner`,
-`mosaic`, and `stacked`.
+The generated catalog standard is stricter than reuse tolerance: each of the
+32 templates contains exactly 32 slides and uses every one of the 32 semantic
+types exactly once. `layoutId` is unique across the entire catalog. The ten-bit
+identity decodes as eight arrangement families × four alignments × four density
+scales × four geometric emphasis treatments × two sequence orientations. A deterministic
+invertible bit-mixing permutation distributes those combinations across
+template and slide positions while preserving the complete 0–1,023 identity
+space. HTML and PowerPoint must interpret the same decoder so a layout keeps
+its arrangement family and dimensional treatment across both renderers.
+
+Legacy poster covers additionally support seven structural variants: `card`,
+`centered`, `cinematic`, `split`, `banner`, `mosaic`, and `stacked`. Those
+variants remain compatibility behavior for non-generated slide specifications;
+the adaptive catalog primarily expresses composition through `layoutId`.
 
 ### `DeckContent`
 
 `DeckContent` contains reusable narrative entities: company, product,
-audience, problem, solution, differentiator, proof, opportunity, and call to
-action. These values are embedded in the authored slide copy and become the
+audience, optional domain, problem, solution, differentiator, proof,
+opportunity, and call to action. These values are embedded in the authored slide copy and become the
 stable replacement keys for customization.
 
 ## Customization model

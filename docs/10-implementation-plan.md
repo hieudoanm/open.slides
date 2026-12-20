@@ -48,7 +48,7 @@ local-first scope.
   `themeId` customization.
 - Added ten structurally distinct specialist template systems.
 - Added fourteen specialist slide types with matching HTML and PowerPoint
-  renderers, producing 11 systems and 121 slides total.
+  renderers, then expanded into a 32-system, 1,024-slide adaptive catalog.
 
 ## Controlled future work
 
@@ -58,7 +58,8 @@ architecture and includes tests plus documentation updates.
 ### Appropriate candidates
 
 - Additional complete template systems with strong narrative differentiation.
-- More slide types when both HTML and PowerPoint renderers are implemented.
+- Additional arrangement dimensions or semantic types only when both HTML and
+  PowerPoint renderers implement them and the 1,024-layout invariant is revised deliberately.
 - Improved PowerPoint fidelity and additional visual motifs.
 - Template-specific image placeholder guidance.
 - Accessibility refinements and keyboard/focus improvements.

@@ -27,7 +27,7 @@ describe('OpenSlidesApp static rendering', () => {
     expect((html.match(/Open template/g) ?? []).length).toBeGreaterThanOrEqual(
       templates.length
     );
-    expect(html).toContain('121');
+    expect(html).toContain('1024');
   });
 });
 
@@ -52,12 +52,82 @@ describe('SlidePreview rendering', () => {
     for (const template of templates) {
       expect(html).toContain(template.slides[0].title);
     }
-    expect(html).toContain('Ready to customize');
-    expect(html).toContain('Make it yours');
+    expect(html).toContain('adaptive-layout');
+    expect(html).toContain('arrangement-statement');
     expect(html).toContain('Open Slides');
     expect((html.match(/slide-preview/g) ?? []).length).toBeGreaterThanOrEqual(
-      121
+      1024
     );
+  });
+
+  it('renders legacy sparse slide types used as graceful fallbacks', () => {
+    const template = templates[0];
+    const types = [
+      'cover',
+      'agenda',
+      'problem',
+      'solution',
+      'split',
+      'stats',
+      'process',
+      'timeline',
+      'comparison',
+      'quote',
+      'team',
+      'matrix',
+      'closing',
+      'poster',
+      'section',
+      'editorial',
+      'spotlight',
+      'dashboard',
+      'funnel',
+      'lanes',
+      'kanban',
+      'storyboard',
+      'gallery',
+      'radial',
+      'memo',
+      'schedule',
+      'checklist',
+    ] as const;
+    const html = renderToStaticMarkup(
+      <>
+        {types.map((type, index) => (
+          <SlidePreview
+            key={type}
+            spec={{
+              type,
+              title: `${type} fallback`,
+              eyebrow: 'Fallback',
+              subtitle: 'Sparse fallback subtitle',
+              bullets: ['First fallback point', 'Second fallback point'],
+              stats: [
+                { value: '1', label: 'one', detail: 'detail' },
+                { value: '2', label: 'two' },
+              ],
+              steps: [
+                { title: 'Start', detail: 'Start detail' },
+                { title: 'Finish', detail: 'Finish detail' },
+              ],
+              columns: [
+                { title: 'Current', detail: 'Current detail' },
+                { title: 'Next', detail: 'Next detail', highlight: true },
+              ],
+              quote: 'Fallback quote',
+              quoteBy: 'Fallback speaker',
+              visualLabel: 'Fallback visual',
+              posterVariant: 'centered',
+            }}
+            theme={template.theme}
+            index={index}
+          />
+        ))}
+      </>
+    );
+    expect(html).toContain('cover fallback');
+    expect(html).toContain('checklist fallback');
+    expect(html).toContain('Fallback quote');
   });
 
   it('renders dark and light accent contrast correctly', () => {
@@ -105,7 +175,7 @@ describe('template cards and detail panels', () => {
     expect(html).toContain('Spectrum Core');
     expect(html).toContain('Save Spectrum Core to favorites');
     expect(html).toContain('Remove Spectrum Core from favorites');
-    expect(html).toContain('11 slides');
+    expect(html).toContain('32 slides');
   });
 
   it('renders the detail modal controls, thumbnails, and customization inputs', () => {
@@ -126,8 +196,8 @@ describe('template cards and detail panels', () => {
     expect(html).toContain('Brand / company');
     expect(html).toContain('Closing ask');
     expect(html).toContain('01 cover');
-    expect(html).toContain('11 / 11'.replace('11', '1'));
-    expect((html.match(/Show slide/g) ?? []).length).toBe(11);
+    expect(html).toContain('1 / 32');
+    expect((html.match(/Show slide/g) ?? []).length).toBe(32);
   });
 
   it('renders the workshop template flavor including matrix prioritization', () => {

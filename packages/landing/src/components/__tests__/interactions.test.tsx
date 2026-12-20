@@ -223,27 +223,27 @@ describe('TemplateDetail interactions', () => {
 
   it('navigates slides with buttons, thumbnails, included slide buttons, and keyboard shortcuts', async () => {
     const { container, onClose } = await renderDetail();
-    expect(container.textContent).toContain('1 / 11');
+    expect(container.textContent).toContain('1 / 32');
 
     await click(buttonByText(container, 'Next'));
-    expect(container.textContent).toContain('2 / 11');
+    expect(container.textContent).toContain('2 / 32');
     await click(buttonByText(container, 'Previous'));
-    expect(container.textContent).toContain('1 / 11');
+    expect(container.textContent).toContain('1 / 32');
 
     const thumbnail = container.querySelector<HTMLButtonElement>(
       'button[aria-label^="Show slide 4"]'
     );
     expect(thumbnail).not.toBeNull();
     await click(thumbnail!);
-    expect(container.textContent).toContain('4 / 11');
+    expect(container.textContent).toContain('4 / 32');
 
     await click(buttonByText(container, '07'));
-    expect(container.textContent).toContain('7 / 11');
+    expect(container.textContent).toContain('7 / 32');
 
     await keyDown('ArrowRight');
-    expect(container.textContent).toContain('8 / 11');
+    expect(container.textContent).toContain('8 / 32');
     await keyDown('ArrowLeft');
-    expect(container.textContent).toContain('7 / 11');
+    expect(container.textContent).toContain('7 / 32');
     await keyDown('Escape');
     expect(onClose).toHaveBeenCalled();
   });

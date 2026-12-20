@@ -218,4 +218,112 @@ describe('downloadTemplate', () => {
       expect(slide.addNotes).not.toHaveBeenCalled();
     }
   });
+
+  it('renders the legacy type-specific renderers with fully populated content', async () => {
+    const base = templates[0];
+    const legacyTypes = [
+      'cover',
+      'agenda',
+      'problem',
+      'solution',
+      'split',
+      'stats',
+      'process',
+      'timeline',
+      'comparison',
+      'quote',
+      'team',
+      'matrix',
+      'closing',
+      'section',
+      'editorial',
+      'spotlight',
+      'dashboard',
+      'funnel',
+      'lanes',
+      'kanban',
+      'storyboard',
+      'gallery',
+      'radial',
+      'memo',
+      'schedule',
+      'checklist',
+    ] as const;
+    const posterVariants = [
+      'card',
+      'centered',
+      'cinematic',
+      'split',
+      'banner',
+      'mosaic',
+      'stacked',
+    ] as const;
+    const rich: SlideTemplate = {
+      ...base,
+      id: 'rich-legacy-test',
+      slides: [
+        ...legacyTypes.map((type) => ({
+          type,
+          eyebrow: 'Rich fallback',
+          title: `Rich ${type} fallback`,
+          subtitle: 'A fully populated fallback subtitle',
+          bullets: [
+            'First fully populated point',
+            'Second fully populated point',
+            'Third fully populated point',
+            'Fourth fully populated point',
+          ],
+          stats: [
+            { value: '42%', label: 'signal', detail: 'Signal detail' },
+            { value: '3×', label: 'leverage', detail: 'Leverage detail' },
+            { value: '12d', label: 'latency', detail: 'Latency detail' },
+          ],
+          steps: [
+            { title: 'Frame', detail: 'Frame detail' },
+            { title: 'Focus', detail: 'Focus detail' },
+            { title: 'Build', detail: 'Build detail' },
+            { title: 'Commit', detail: 'Commit detail' },
+          ],
+          columns: [
+            { title: 'Current', detail: 'Current detail' },
+            {
+              title: 'Working system',
+              detail: 'System detail',
+              highlight: true,
+            },
+            { title: 'Impact', detail: 'Impact detail' },
+            { title: 'Later', detail: 'Later detail' },
+          ],
+          quote: 'A fully populated audience quote.',
+          quoteBy: 'Audience stakeholder',
+          notes: 'Speaker note',
+          visualLabel: 'Rich visual',
+        })),
+        ...posterVariants.map((posterVariant) => ({
+          type: 'poster' as const,
+          posterVariant,
+          eyebrow: 'Poster fallback',
+          title: `Poster ${posterVariant}`,
+          subtitle: 'Poster subtitle',
+          bullets: ['Poster point one', 'Poster point two'],
+          stats: [{ value: '7', label: 'variants', detail: 'Poster detail' }],
+          steps: [{ title: 'Poster step', detail: 'Poster step detail' }],
+          columns: [{ title: 'Poster column', detail: 'Poster column detail' }],
+          notes: 'Poster note',
+          visualLabel: 'Poster visual',
+        })),
+      ],
+    };
+
+    await downloadTemplate(rich);
+    const pptx = pptxHarness.instances[0];
+    expect(pptx.slides).toHaveLength(
+      legacyTypes.length + posterVariants.length
+    );
+    for (const slide of pptx.slides) {
+      expect(slide.addText).toHaveBeenCalled();
+      expect(slide.addShape).toHaveBeenCalled();
+      expect(slide.addNotes).toHaveBeenCalled();
+    }
+  });
 });

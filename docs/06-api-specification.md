@@ -15,8 +15,10 @@ Exports:
 - `accentSwatches` — permitted quick accent choices;
 - `fontChoices` — labeled font-personality options.
 
-Catalog invariants are tested: 11 unique template IDs, 121 total slides,
-non-empty slide titles, speaker notes, and valid accent colors.
+Catalog invariants are tested: 32 unique template IDs, exactly 32 slides per
+template, 1,024 total slides, complete coverage of all 32 semantic slide types
+in every template, unique `layoutId` values spanning 0–1,023, non-empty slide
+titles, speaker notes, and valid accent colors.
 
 ### `lib/customize.ts`
 
@@ -29,6 +31,14 @@ Exports:
   with copy replaced.
 
 The function must not mutate the source template.
+
+### `lib/layout.ts`
+
+Exports the controlled adaptive-arrangement names and
+`decodeAdaptiveLayout(layoutId)`. The decoder normalizes identities into the
+0–1,023 range and returns arrangement, alignment, density, geometric emphasis,
+and sequence-orientation dimensions. HTML and PowerPoint renderers must use this
+shared decoder rather than independently reinterpreting layout IDs.
 
 ### `lib/pptx.ts`
 

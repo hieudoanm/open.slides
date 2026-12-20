@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { SlideSpec, Theme } from '@/types';
+import { decodeAdaptiveLayout } from '@/lib/layout';
 
 interface SlidePreviewProps {
   spec: SlideSpec;
@@ -64,6 +65,253 @@ function readableOnAccent(hex: string) {
   return luminance > 0.58 ? '#172033' : '#FFFFFF';
 }
 
+interface AdaptiveItem {
+  title: string;
+  detail?: string;
+  highlight?: boolean;
+}
+
+function adaptiveItems(spec: SlideSpec): AdaptiveItem[] {
+  if (spec.steps?.length) return spec.steps;
+  if (spec.columns?.length) return spec.columns;
+  return (spec.bullets ?? []).map((bullet) => ({ title: bullet }));
+}
+
+function AdaptiveHeader({ spec }: { spec: SlideSpec }) {
+  return (
+    <header className="adaptive-header">
+      <span className="eyebrow">{spec.eyebrow}</span>
+      <h2>{spec.title}</h2>
+      {spec.subtitle ? <p>{spec.subtitle}</p> : null}
+    </header>
+  );
+}
+
+function AdaptiveCards({ items }: { items: AdaptiveItem[] }) {
+  return (
+    <div className="adaptive-cards">
+      {items.slice(0, 4).map((item, itemIndex) => (
+        <article
+          key={`${item.title}-${itemIndex}`}
+          className={item.highlight ? 'highlight' : ''}>
+          <b>{itemIndex + 1}</b>
+          <h3>{item.title}</h3>
+          {item.detail ? <p>{item.detail}</p> : null}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function AdaptiveStats({
+  spec,
+  count = 3,
+}: {
+  spec: SlideSpec;
+  count?: number;
+}) {
+  return (
+    <div className="adaptive-stats">
+      {spec.stats?.slice(0, count).map((stat) => (
+        <article key={stat.label}>
+          <strong>{stat.value}</strong>
+          <span>{stat.label}</span>
+          {stat.detail ? <p>{stat.detail}</p> : null}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function AdaptiveBars({ seed }: { seed: number }) {
+  return (
+    <div className="adaptive-bars" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, index) => (
+        <span
+          key={index}
+          style={{ height: `${22 + ((seed + index * 17) % 64)}%` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function AdaptiveBullets({ spec }: { spec: SlideSpec }) {
+  return (
+    <ul className="adaptive-bullets">
+      {spec.bullets?.slice(0, 3).map((bullet) => (
+        <li key={bullet}>{bullet}</li>
+      ))}
+    </ul>
+  );
+}
+
+function AdaptiveLayout({ spec, index }: { spec: SlideSpec; index: number }) {
+  const layout = decodeAdaptiveLayout(spec.layoutId);
+  const items = adaptiveItems(spec);
+  const orderedItems = items;
+  const classes = [
+    'slide-layout',
+    'adaptive-layout',
+    `arrangement-${layout.arrangement}`,
+    `align-${layout.alignment}`,
+    `density-${layout.density}`,
+    `emphasis-${layout.emphasis}`,
+    layout.reversed ? 'sequence-reverse' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const metricLead = ['stats', 'spotlight', 'dashboard', 'scorecard'].includes(
+    spec.type
+  );
+  const leadValue = metricLead
+    ? (spec.stats?.[0]?.value ?? '01')
+    : String(index + 1).padStart(2, '0');
+  const leadDetail = metricLead
+    ? (spec.stats?.[0]?.detail ?? spec.subtitle)
+    : spec.subtitle;
+  const statementCopy = ['quote', 'closing', 'poster'].includes(spec.type)
+    ? (spec.quote ?? spec.subtitle)
+    : spec.subtitle;
+
+  const body = (() => {
+    switch (layout.arrangement) {
+      case 'split':
+        return (
+          <>
+            <div className="adaptive-main">
+              <AdaptiveHeader spec={spec} />
+              <AdaptiveBullets spec={spec} />
+            </div>
+            <div className="adaptive-side">
+              <VisualCard label={spec.visualLabel} />
+              <AdaptiveStats spec={spec} />
+            </div>
+          </>
+        );
+      case 'header-grid':
+        return (
+          <>
+            <AdaptiveHeader spec={spec} />
+            <div className="adaptive-main">
+              <AdaptiveCards items={orderedItems} />
+            </div>
+            <div className="adaptive-side">
+              <VisualCard label={spec.visualLabel} />
+            </div>
+          </>
+        );
+      case 'spotlight-panels':
+        return (
+          <>
+            <section className="adaptive-hero">
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <strong>{leadValue}</strong>
+              <h2>{spec.title}</h2>
+              <p>{leadDetail}</p>
+            </section>
+            <div className="adaptive-side">
+              <AdaptiveStats spec={spec} count={2} />
+              <AdaptiveCards items={orderedItems.slice(0, 2)} />
+            </div>
+          </>
+        );
+      case 'flow':
+        return (
+          <>
+            <AdaptiveHeader spec={spec} />
+            <div className="adaptive-flow">
+              {orderedItems.slice(0, 4).map((item, itemIndex) => (
+                <article key={`${item.title}-${itemIndex}`}>
+                  <b>{itemIndex + 1}</b>
+                  <h3>{item.title}</h3>
+                  {item.detail ? <p>{item.detail}</p> : null}
+                </article>
+              ))}
+            </div>
+            <aside className="flow-rail">
+              <VisualCard label={spec.visualLabel} />
+              <AdaptiveStats spec={spec} count={2} />
+            </aside>
+          </>
+        );
+      case 'dashboard':
+        return (
+          <>
+            <AdaptiveHeader spec={spec} />
+            <AdaptiveStats spec={spec} />
+            <div className="adaptive-main chart-panel">
+              <AdaptiveBars seed={layout.id} />
+              <span>{spec.visualLabel ?? 'Decision dashboard'}</span>
+            </div>
+            <div className="adaptive-side">
+              <AdaptiveCards items={orderedItems.slice(0, 2)} />
+            </div>
+          </>
+        );
+      case 'editorial':
+        return (
+          <>
+            <figure className="adaptive-side editorial-figure">
+              <VisualCard label={spec.visualLabel} />
+            </figure>
+            <article className="adaptive-main editorial-copy">
+              <AdaptiveHeader spec={spec} />
+              <AdaptiveBullets spec={spec} />
+            </article>
+            <aside className="editorial-note">
+              <strong>{String(index + 1).padStart(2, '0')}</strong>
+              <span>{spec.type}</span>
+            </aside>
+          </>
+        );
+      case 'board':
+        return (
+          <>
+            <AdaptiveHeader spec={spec} />
+            <div className="adaptive-board">
+              {(spec.columns ?? orderedItems)
+                .slice(0, 3)
+                .map((column, columnIndex) => (
+                  <section
+                    key={`${column.title}-${columnIndex}`}
+                    className={column.highlight ? 'highlight' : ''}>
+                    <span>{columnIndex + 1}</span>
+                    <h3>{column.title}</h3>
+                    <p>{column.detail}</p>
+                    <div className="board-fill" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <small>
+                      {orderedItems[columnIndex]?.title ??
+                        spec.bullets?.[columnIndex]}
+                    </small>
+                  </section>
+                ))}
+            </div>
+          </>
+        );
+      case 'statement':
+        return (
+          <>
+            <div className="statement-core">
+              <span className="eyebrow">{spec.eyebrow}</span>
+              <h2>{spec.title}</h2>
+              <p>{statementCopy}</p>
+              {spec.quoteBy ? <small>{spec.quoteBy}</small> : null}
+            </div>
+            <AdaptiveStats spec={spec} />
+          </>
+        );
+    }
+  })();
+
+  return <div className={classes}>{body}</div>;
+}
+
 export default function SlidePreview({
   spec,
   theme,
@@ -84,6 +332,10 @@ export default function SlidePreview({
   } as CSSProperties;
 
   const renderBody = () => {
+    if (spec.layoutId !== undefined) {
+      return <AdaptiveLayout spec={spec} index={index} />;
+    }
+
     switch (spec.type) {
       case 'cover':
         return (
@@ -355,8 +607,8 @@ export default function SlidePreview({
               <h2>{spec.title}</h2>
             </header>
             <div className="spotlight-hero">
-              <strong>{spec.stats?.[0]?.value}</strong>
-              <span>{spec.stats?.[0]?.label}</span>
+              <strong>{String(index + 1).padStart(2, '0')}</strong>
+              <span>{spec.type}</span>
               <p>{spec.stats?.[0]?.detail}</p>
             </div>
             <div className="spotlight-support">

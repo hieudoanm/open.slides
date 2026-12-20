@@ -45,9 +45,12 @@ scale with container-query units (`cqw`), preserving a 16:9 presentation
 proportional system at card, thumbnail, and full-preview sizes.
 
 The catalog is split by responsibility: `templates.ts` owns the legacy visual
-identities consolidated into Spectrum Core, while `specialized-templates.ts`
-owns structurally distinct specialist decks. Both are compiled into one typed
-catalog export.
+identities consolidated into Spectrum Core, `specialized-templates.ts` owns the
+original specialist metadata and copy seeds, and `adaptive-templates.ts` owns
+the additional specialist blueprints plus the deterministic 32×32 generation
+program. Generation assigns every slide one unique `layoutId` in the 0–1,023
+combinatorial layout space. `lib/layout.ts` is the shared decoder used by both
+renderers.
 
 The PowerPoint renderer translates the same slide specifications into absolute
 13.333×7.5 inch PowerPoint coordinates. It creates editable text boxes and
