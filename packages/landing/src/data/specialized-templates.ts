@@ -54,8 +54,13 @@ const column = (
 
 const content = (item: DeckContent): DeckContent => item;
 
-function annotate(template: SlideTemplate): SlideTemplate {
+type HorizontalTemplateInput = Omit<SlideTemplate, 'format'> & {
+  format?: SlideTemplate['format'];
+};
+
+function annotate(template: HorizontalTemplateInput): SlideTemplate {
   return {
+    format: 'wide',
     ...template,
     slides: template.slides.map((slide, index) => ({
       ...slide,
@@ -66,7 +71,7 @@ function annotate(template: SlideTemplate): SlideTemplate {
   };
 }
 
-const rawTemplates: SlideTemplate[] = [
+const rawTemplates: HorizontalTemplateInput[] = [
   {
     id: 'editorial-impact-report',
     name: 'Editorial Impact Report',

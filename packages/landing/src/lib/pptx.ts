@@ -12,6 +12,8 @@ import { decodeAdaptiveLayout, type AdaptiveLayoutConfig } from './layout';
 
 const SLIDE_W = 13.333;
 const SLIDE_H = 7.5;
+const VERTICAL_SLIDE_W = 7.5;
+const VERTICAL_SLIDE_H = 13.333333333333334;
 
 const clean = (color: string) => color.replace('#', '').toUpperCase();
 const fontFace = (font: string) => font.split(',')[0].trim();
@@ -821,13 +823,13 @@ function renderPosterSlide(
   addVisualCard(pptx, slide, theme, spec.visualLabel, 8.72, 0.92, 3.72, 5.6);
 }
 
-function adaptiveMetrics(config: AdaptiveLayoutConfig) {
+function adaptiveMetrics(config: AdaptiveLayoutConfig, scale = 1) {
   return {
-    margin: [0.88, 0.74, 0.6, 0.48][config.density],
-    gap: [0.3, 0.24, 0.18, 0.13][config.density],
-    titleSize: [30, 27, 24, 21][config.density],
-    copySize: [11.5, 10.4, 9.2, 8.2][config.density],
-    detailSize: [9.2, 8.5, 7.7, 7][config.density],
+    margin: [0.88, 0.74, 0.6, 0.48][config.density] * scale,
+    gap: [0.3, 0.24, 0.18, 0.13][config.density] * scale,
+    titleSize: [30, 27, 24, 21][config.density] * scale,
+    copySize: [11.5, 10.4, 9.2, 8.2][config.density] * scale,
+    detailSize: [9.2, 8.5, 7.7, 7][config.density] * scale,
   };
 }
 
@@ -854,9 +856,10 @@ function addAdaptiveHeader(
   config: AdaptiveLayoutConfig,
   x: number,
   y: number,
-  w: number
+  w: number,
+  scale = 1
 ) {
-  const metrics = adaptiveMetrics(config);
+  const metrics = adaptiveMetrics(config, scale);
   const align = adaptiveAlign(config);
   if (spec.eyebrow) {
     slide.addText(spec.eyebrow.toUpperCase(), {
@@ -909,9 +912,10 @@ function addAdaptiveCard(
   title: string,
   detail = '',
   index = 0,
-  highlight = false
+  highlight = false,
+  scale = 1
 ) {
-  const metrics = adaptiveMetrics(config);
+  const metrics = adaptiveMetrics(config, scale);
   const fillColor = adaptivePanelColor(theme, config.emphasis, highlight);
   const onPanel =
     highlight || config.emphasis === 1
@@ -990,10 +994,11 @@ function addAdaptiveStats(
   w: number,
   h: number,
   vertical = false,
-  count = 3
+  count = 3,
+  scale = 1
 ) {
   const stats = spec.stats?.slice(0, count) ?? [];
-  const metrics = adaptiveMetrics(config);
+  const metrics = adaptiveMetrics(config, scale);
   stats.forEach((stat, index) => {
     const itemW = vertical
       ? w
@@ -1125,9 +1130,10 @@ function addAdaptiveBullets(
   x: number,
   y: number,
   w: number,
-  h: number
+  h: number,
+  scale = 1
 ) {
-  const metrics = adaptiveMetrics(config);
+  const metrics = adaptiveMetrics(config, scale);
   const bullets = spec.bullets?.slice(0, 3) ?? [];
   const rowH = h / Math.max(1, bullets.length);
   bullets.forEach((bullet, index) => {
@@ -1180,6 +1186,846 @@ function addAdaptiveBars(
       },
       line: { transparency: 100 },
     });
+  }
+}
+
+function addVerticalMotif(
+  pptx: PptxGenJS,
+  slide: PptxGenJS.Slide,
+  theme: Theme
+) {
+  const accent = clean(theme.accent);
+  const accent2 = clean(theme.accent2);
+  if (theme.motif === 'orbs' || theme.motif === 'neon') {
+    slide.addShape(pptx.ShapeType.ellipse, {
+      x: 5.65,
+      y: -0.7,
+      w: 2.4,
+      h: 2.4,
+      fill: { color: accent, transparency: 84 },
+      line: { transparency: 100 },
+    });
+    slide.addShape(pptx.ShapeType.ellipse, {
+      x: -0.8,
+      y: 10.9,
+      w: 2.1,
+      h: 2.1,
+      fill: { color: accent2, transparency: 87 },
+      line: { transparency: 100 },
+    });
+  } else if (theme.motif === 'grid' || theme.motif === 'blueprint') {
+    for (let index = 0; index < 5; index += 1) {
+      slide.addShape(pptx.ShapeType.line, {
+        x: 5.25 + index * 0.34,
+        y: 0.35,
+        w: 0,
+        h: 1.45,
+        line: {
+          color: clean(theme.surfaceAlt),
+          transparency: theme.dark ? 28 : 8,
+          width: 1,
+        },
+      });
+      slide.addShape(pptx.ShapeType.line, {
+        x: 5.25,
+        y: 0.35 + index * 0.34,
+        w: 1.36,
+        h: 0,
+        line: {
+          color: clean(theme.surfaceAlt),
+          transparency: theme.dark ? 28 : 8,
+          width: 1,
+        },
+      });
+    }
+  } else if (theme.motif === 'waves') {
+    slide.addShape(pptx.ShapeType.arc, {
+      x: 4.9,
+      y: 0.15,
+      w: 2.3,
+      h: 1.6,
+      line: { color: accent, transparency: 55, width: 2 },
+      fill: { color: accent, transparency: 100 },
+    });
+  } else if (theme.motif === 'paper' || theme.motif === 'editorial') {
+    slide.addShape(pptx.ShapeType.rect, {
+      x: 0,
+      y: 0,
+      w: 0.13,
+      h: VERTICAL_SLIDE_H,
+      fill: { color: accent },
+      line: { transparency: 100 },
+    });
+  } else {
+    slide.addShape(pptx.ShapeType.rect, {
+      x: 0,
+      y: 0,
+      w: VERTICAL_SLIDE_W,
+      h: 0.1,
+      fill: { color: accent },
+      line: { transparency: 100 },
+    });
+    slide.addShape(pptx.ShapeType.rect, {
+      x: 0,
+      y: VERTICAL_SLIDE_H - 0.1,
+      w: VERTICAL_SLIDE_W,
+      h: 0.1,
+      fill: { color: accent2 },
+      line: { transparency: 100 },
+    });
+  }
+}
+
+function addVerticalFooter(
+  pptx: PptxGenJS,
+  slide: PptxGenJS.Slide,
+  template: SlideTemplate,
+  theme: Theme,
+  index: number
+) {
+  slide.addShape(pptx.ShapeType.rect, {
+    x: 0.48,
+    y: 12.83,
+    w: 0.1,
+    h: 0.1,
+    fill: { color: clean(theme.accent) },
+    line: { transparency: 100 },
+  });
+  slide.addText(`${template.name}  ·  Open Slides`, {
+    ...baseText(theme),
+    x: 0.65,
+    y: 12.75,
+    w: 3.5,
+    h: 0.22,
+    fontSize: 6.8,
+    color: clean(theme.muted),
+  });
+  slide.addText(String(index + 1).padStart(2, '0'), {
+    ...baseText(theme),
+    x: 6.65,
+    y: 12.73,
+    w: 0.34,
+    h: 0.24,
+    fontSize: 7.2,
+    bold: true,
+    color: clean(theme.muted),
+    align: 'right',
+  });
+}
+
+function renderVerticalAdaptiveSlide(
+  slide: PptxGenJS.Slide,
+  spec: SlideSpec,
+  theme: Theme,
+  index: number
+) {
+  const config = decodeAdaptiveLayout(spec.layoutId);
+  const density = config.density;
+  const margin = [0.58, 0.5, 0.42, 0.34][density];
+  const gap = [0.24, 0.2, 0.16, 0.12][density];
+  const scale = 0.82;
+  const contentW = VERTICAL_SLIDE_W - margin * 2;
+  const items = (
+    spec.steps?.length
+      ? spec.steps
+      : spec.columns?.length
+        ? spec.columns
+        : (spec.bullets ?? []).map((title) => ({ title, detail: '' }))
+  ).slice(0, 4);
+  const displayItems = config.reversed ? [...items].reverse() : items;
+  const metricLead = ['stats', 'spotlight', 'dashboard', 'scorecard'].includes(
+    spec.type
+  );
+  const leadValue = metricLead
+    ? (spec.stats?.[0]?.value ?? '01')
+    : String(index + 1).padStart(2, '0');
+  const leadDetail = metricLead
+    ? (spec.stats?.[0]?.detail ?? spec.subtitle)
+    : spec.subtitle;
+  const statementCopy = ['quote', 'closing', 'poster'].includes(spec.type)
+    ? (spec.quote ?? spec.subtitle)
+    : spec.subtitle;
+
+  switch (config.arrangement) {
+    case 'split': {
+      const visualFirst = config.reversed || config.alignment === 3;
+      const visualH =
+        [4.1, 4.55, 3.65, 4.9][config.alignment] +
+        [0, 0.3, -0.28, 0.48][config.emphasis];
+      if (visualFirst) {
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          visualH
+        );
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + visualH + 0.35,
+          contentW,
+          scale
+        );
+        addAdaptiveBullets(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + visualH + 2.65,
+          contentW,
+          2.1,
+          scale
+        );
+        addAdaptiveStats(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          10.75,
+          contentW,
+          1.35,
+          false,
+          3,
+          scale
+        );
+      } else {
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          scale
+        );
+        addAdaptiveBullets(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + 2.25,
+          contentW,
+          2.0,
+          scale
+        );
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + 4.55,
+          contentW,
+          visualH
+        );
+        addAdaptiveStats(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + 4.85 + visualH,
+          contentW,
+          1.35,
+          false,
+          3,
+          scale
+        );
+      }
+      break;
+    }
+    case 'header-grid': {
+      const visualH =
+        [3.75, 3.35, 4.25, 4.75][config.alignment] +
+        [0, 0.35, -0.3, 0.45][config.emphasis];
+      if (config.reversed) {
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          visualH
+        );
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + visualH + 0.32,
+          contentW,
+          scale
+        );
+      } else {
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          scale
+        );
+      }
+      const gridY = config.reversed
+        ? margin + visualH + 2.45
+        : margin + 2.1 + (density === 0 ? 0.18 : 0);
+      const rows = 2;
+      const columns = 2;
+      const cardW = (contentW - gap) / columns;
+      const cardH =
+        ([1.9, 1.75, 1.58, 1.42][density] +
+          [0, 0.18, -0.14, 0.28][config.emphasis]) *
+        1.05;
+      displayItems.forEach((item, itemIndex) => {
+        const col =
+          config.alignment === 2
+            ? columns - 1 - (itemIndex % columns)
+            : itemIndex % columns;
+        const stagger =
+          config.alignment === 2 || config.emphasis === 1
+            ? (itemIndex % columns) * 0.18
+            : 0;
+        addAdaptiveCard(
+          slide,
+          theme,
+          config,
+          margin + col * (cardW + gap),
+          gridY + Math.floor(itemIndex / rows) * (cardH + gap) + stagger,
+          cardW,
+          cardH,
+          item.title,
+          item.detail,
+          itemIndex,
+          Boolean('highlight' in item && item.highlight),
+          scale
+        );
+      });
+      if (!config.reversed) {
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          gridY + rows * cardH + gap + 0.3,
+          contentW,
+          visualH
+        );
+      }
+      break;
+    }
+    case 'spotlight-panels': {
+      const heroH =
+        [4.55, 4.95, 4.15, 5.25][config.alignment] +
+        [0, 0.25, -0.3, 0.42][config.emphasis];
+      const heroFill =
+        config.emphasis === 3
+          ? clean(theme.surface)
+          : clean(config.emphasis === 1 ? theme.accent2 : theme.accent);
+      const heroInk =
+        config.emphasis === 3
+          ? clean(theme.ink)
+          : readableOnAccent(
+              config.emphasis === 1 ? theme.accent2 : theme.accent
+            );
+      const renderHero = (y: number) => {
+        slide.addShape('roundRect', {
+          x: margin,
+          y,
+          w: contentW,
+          h: heroH,
+          rectRadius: 0.14,
+          fill: { color: heroFill },
+          line: {
+            color: clean(theme.accent),
+            transparency: config.emphasis === 3 ? 20 : 100,
+          },
+        });
+        if (spec.eyebrow) {
+          slide.addText(spec.eyebrow.toUpperCase(), {
+            ...baseText(theme),
+            x: margin + 0.34,
+            y: y + 0.34,
+            w: contentW - 0.68,
+            h: 0.22,
+            fontSize: 6.8,
+            bold: true,
+            charSpacing: 1.6,
+            color: heroInk,
+          });
+        }
+        slide.addText(leadValue, {
+          ...displayText(theme),
+          x: margin + 0.32,
+          y: y + 0.7,
+          w: contentW - 0.64,
+          h: 1.08,
+          fontSize: 40,
+          bold: true,
+          color: heroInk,
+        });
+        slide.addText(spec.title, {
+          ...displayText(theme),
+          x: margin + 0.34,
+          y: y + 1.95,
+          w: contentW - 0.68,
+          h: 1.32,
+          fontSize: 21 - density,
+          bold: true,
+          color: heroInk,
+          breakLine: false,
+        });
+        slide.addText(leadDetail ?? '', {
+          ...baseText(theme),
+          x: margin + 0.34,
+          y: y + heroH - 1.12,
+          w: contentW - 0.68,
+          h: 0.72,
+          fontSize: 9.2 - density * 0.35,
+          color: heroInk,
+          breakLine: false,
+        });
+      };
+      const renderSide = (y: number) => {
+        addAdaptiveStats(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          y,
+          contentW,
+          1.55,
+          false,
+          2,
+          scale
+        );
+        displayItems.slice(0, 2).forEach((item, itemIndex) => {
+          addAdaptiveCard(
+            slide,
+            theme,
+            config,
+            margin,
+            y + 1.82 + itemIndex * 1.55,
+            contentW,
+            1.38,
+            item.title,
+            item.detail,
+            itemIndex,
+            Boolean('highlight' in item && item.highlight),
+            scale
+          );
+        });
+      };
+      if (config.reversed) {
+        renderSide(margin);
+        renderHero(margin + 5.1);
+      } else {
+        renderHero(margin);
+        renderSide(margin + heroH + 0.35);
+      }
+      break;
+    }
+    case 'flow': {
+      addAdaptiveHeader(
+        slide,
+        spec,
+        theme,
+        config,
+        margin,
+        margin,
+        contentW,
+        scale
+      );
+      const startY = margin + 2.05;
+      const cardH =
+        [1.95, 1.8, 1.62, 1.45][density] +
+        [0, 0.12, -0.1, 0.2][config.emphasis];
+      slide.addShape('line', {
+        x: margin + 0.22,
+        y: startY + 0.2,
+        w: 0,
+        h: 3 * (cardH + gap) + cardH - 0.4,
+        line: { color: clean(theme.accent), transparency: 35, width: 2 },
+      });
+      displayItems.forEach((item, itemIndex) => {
+        const inset =
+          (config.alignment === 3 && itemIndex % 2 ? 0.32 : 0) +
+          (config.emphasis === 2 ? (itemIndex % 2 ? -0.08 : 0.08) : 0);
+        addAdaptiveCard(
+          slide,
+          theme,
+          config,
+          margin + 0.38 + inset,
+          startY + itemIndex * (cardH + gap),
+          contentW - 0.38 - inset,
+          cardH,
+          item.title,
+          item.detail,
+          itemIndex,
+          Boolean('highlight' in item && item.highlight),
+          scale
+        );
+      });
+      break;
+    }
+    case 'dashboard': {
+      addAdaptiveHeader(
+        slide,
+        spec,
+        theme,
+        config,
+        margin,
+        margin,
+        contentW,
+        scale
+      );
+      addAdaptiveStats(
+        slide,
+        spec,
+        theme,
+        config,
+        margin,
+        margin + 2.0,
+        contentW,
+        1.28,
+        false,
+        3,
+        scale
+      );
+      const chartY = margin + 3.55;
+      const chartH =
+        [4.0, 4.35, 3.65, 4.7][config.alignment] +
+        [0, 0.28, -0.25, 0.42][config.emphasis];
+      slide.addShape('roundRect', {
+        x: margin,
+        y: chartY,
+        w: contentW,
+        h: chartH,
+        rectRadius: 0.1,
+        fill: { color: clean(theme.surface) },
+        line: { color: clean(theme.surfaceAlt), width: 1 },
+      });
+      addAdaptiveBars(
+        slide,
+        theme,
+        config,
+        margin + 0.3,
+        chartY + 0.42,
+        contentW - 0.6,
+        chartH - 1.05
+      );
+      slide.addText(spec.visualLabel ?? 'Decision dashboard', {
+        ...baseText(theme),
+        x: margin + 0.28,
+        y: chartY + chartH - 0.42,
+        w: contentW - 0.56,
+        h: 0.22,
+        fontSize: 6.4,
+        bold: true,
+        charSpacing: 0.8,
+        color: clean(theme.muted),
+      });
+      const cardsY = chartY + chartH + 0.3;
+      const cardW = (contentW - gap) / 2;
+      displayItems.slice(0, 2).forEach((item, itemIndex) => {
+        addAdaptiveCard(
+          slide,
+          theme,
+          config,
+          margin + itemIndex * (cardW + gap),
+          cardsY,
+          cardW,
+          1.7,
+          item.title,
+          item.detail,
+          itemIndex,
+          Boolean('highlight' in item && item.highlight),
+          scale
+        );
+      });
+      break;
+    }
+    case 'editorial': {
+      const visualH =
+        [4.25, 4.75, 3.8, 5.1][config.alignment] +
+        [0, 0.3, -0.28, 0.45][config.emphasis];
+      if (config.reversed) {
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          scale
+        );
+        addAdaptiveBullets(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + 2.45,
+          contentW,
+          2.0,
+          scale
+        );
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + 4.8,
+          contentW,
+          visualH
+        );
+      } else {
+        addAdaptiveVisual(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin,
+          contentW,
+          visualH
+        );
+        slide.addShape('rect', {
+          x: margin,
+          y: margin + visualH + 0.35,
+          w: contentW,
+          h: 0.08,
+          fill: { color: clean(theme.accent) },
+          line: { transparency: 100 },
+        });
+        addAdaptiveHeader(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + visualH + 0.68,
+          contentW,
+          scale
+        );
+        addAdaptiveBullets(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          margin + visualH + 3.05,
+          contentW,
+          2.0,
+          scale
+        );
+      }
+      slide.addText(String(index + 1).padStart(2, '0'), {
+        ...displayText(theme),
+        x: margin,
+        y: 11.45,
+        w: 0.85,
+        h: 0.45,
+        fontSize: 18,
+        bold: true,
+        color: clean(theme.accent),
+      });
+      slide.addText(spec.type.toUpperCase(), {
+        ...baseText(theme),
+        x: margin + 0.95,
+        y: 11.58,
+        w: contentW - 0.95,
+        h: 0.2,
+        fontSize: 6.5,
+        bold: true,
+        charSpacing: 0.9,
+        color: clean(theme.muted),
+      });
+      break;
+    }
+    case 'board': {
+      addAdaptiveHeader(
+        slide,
+        spec,
+        theme,
+        config,
+        margin,
+        margin,
+        contentW,
+        scale
+      );
+      const columns = (spec.columns ?? items).slice(0, 3);
+      const startY = margin + 2.0;
+      const cardH =
+        [2.85, 2.65, 2.38, 2.12][density] +
+        [0, 0.18, -0.12, 0.24][config.emphasis];
+      columns.forEach((column, columnIndex) => {
+        const xOffset = [
+          0,
+          columnIndex === 1 ? 0.28 : 0,
+          columnIndex * 0.12,
+          0,
+        ][config.alignment];
+        const y = startY + columnIndex * (cardH + gap);
+        addAdaptiveCard(
+          slide,
+          theme,
+          config,
+          margin + xOffset,
+          y,
+          contentW - xOffset,
+          cardH,
+          column.title,
+          column.detail,
+          columnIndex,
+          Boolean('highlight' in column && column.highlight),
+          scale
+        );
+        slide.addShape('line', {
+          x: margin + xOffset + 0.18,
+          y: y + cardH - 0.54,
+          w: contentW - xOffset - 0.36,
+          h: 0,
+          line: { color: clean(theme.surfaceAlt), width: 1 },
+        });
+        slide.addText(
+          items[columnIndex]?.title ?? spec.bullets?.[columnIndex] ?? '',
+          {
+            ...baseText(theme),
+            x: margin + xOffset + 0.18,
+            y: y + cardH - 0.4,
+            w: contentW - xOffset - 0.36,
+            h: 0.28,
+            fontSize: 6.8,
+            color: clean(theme.muted),
+          }
+        );
+      });
+      break;
+    }
+    case 'statement': {
+      const align = adaptiveAlign(config);
+      const panel = config.emphasis === 2;
+      const panelY = margin + 1.0;
+      const panelH =
+        [5.8, 6.25, 5.35, 6.65][config.alignment] +
+        [0, 0.3, -0.3, 0.45][config.emphasis];
+      const ink = panel ? readableOnAccent(theme.accent) : clean(theme.ink);
+      const muted = panel ? readableOnAccent(theme.accent) : clean(theme.muted);
+      if (panel) {
+        slide.addShape('roundRect', {
+          x: margin,
+          y: panelY,
+          w: contentW,
+          h: panelH,
+          rectRadius: 0.16,
+          fill: { color: clean(theme.accent) },
+          line: { transparency: 100 },
+        });
+      }
+      const x = margin + (panel ? 0.36 : 0);
+      const w = contentW - (panel ? 0.72 : 0);
+      const copyY = panelY + 0.62;
+      if (spec.eyebrow) {
+        slide.addText(spec.eyebrow.toUpperCase(), {
+          ...baseText(theme),
+          x,
+          y: copyY,
+          w,
+          h: 0.24,
+          align,
+          fontSize: 7.2,
+          bold: true,
+          charSpacing: 1.7,
+          color: panel ? ink : clean(theme.accent),
+        });
+      }
+      slide.addText(spec.title, {
+        ...displayText(theme),
+        x,
+        y: copyY + 0.55,
+        w,
+        h: 2.15,
+        align,
+        fontSize: 27 - density * 1.4,
+        bold: true,
+        color: ink,
+        breakLine: false,
+      });
+      slide.addText(statementCopy ?? '', {
+        ...baseText(theme),
+        x,
+        y: copyY + 3.0,
+        w,
+        h: 1.2,
+        align,
+        fontSize: 10.5 - density * 0.4,
+        color: muted,
+        breakLine: false,
+      });
+      if (spec.quoteBy) {
+        slide.addText(spec.quoteBy, {
+          ...baseText(theme),
+          x,
+          y: copyY + 4.35,
+          w,
+          h: 0.26,
+          align,
+          fontSize: 7,
+          bold: true,
+          color: muted,
+        });
+      }
+      if (config.alignment === 3) {
+        addAdaptiveStats(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          9.7,
+          contentW,
+          1.85,
+          true,
+          3,
+          scale
+        );
+      } else {
+        addAdaptiveStats(
+          slide,
+          spec,
+          theme,
+          config,
+          margin,
+          10.25,
+          contentW,
+          1.35,
+          false,
+          3,
+          scale
+        );
+      }
+      break;
+    }
   }
 }
 
@@ -1841,11 +2687,15 @@ function renderSlide(
 ) {
   const slide = pptx.addSlide();
   slide.background = { color: clean(theme.background) };
-  addMotif(pptx, slide, theme);
+  const vertical = template.format === 'vertical';
+  if (vertical) addVerticalMotif(pptx, slide, theme);
+  else addMotif(pptx, slide, theme);
 
   if (spec.layoutId !== undefined) {
-    renderAdaptiveSlide(pptx, slide, spec, theme, index);
-    addFooter(pptx, slide, template, theme, index);
+    if (vertical) renderVerticalAdaptiveSlide(slide, spec, theme, index);
+    else renderAdaptiveSlide(pptx, slide, spec, theme, index);
+    if (vertical) addVerticalFooter(pptx, slide, template, theme, index);
+    else addFooter(pptx, slide, template, theme, index);
     if (spec.notes) slide.addNotes(spec.notes);
     return;
   }
@@ -3180,7 +4030,16 @@ export async function downloadTemplate(
   const { default: PptxGenJS } = await import('pptxgenjs');
   const exportTemplate = personalizeTemplate(template, customization);
   const pptx = new PptxGenJS();
-  pptx.layout = 'LAYOUT_WIDE';
+  if (exportTemplate.format === 'vertical') {
+    pptx.defineLayout({
+      name: 'LAYOUT_VERTICAL_SOCIAL',
+      width: VERTICAL_SLIDE_W,
+      height: VERTICAL_SLIDE_H,
+    });
+    pptx.layout = 'LAYOUT_VERTICAL_SOCIAL';
+  } else {
+    pptx.layout = 'LAYOUT_WIDE';
+  }
   pptx.author = 'Open Slides';
   pptx.company = 'Open Slides';
   pptx.subject = exportTemplate.description;

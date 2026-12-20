@@ -29,6 +29,10 @@
 - **As a mobile user**, I want the library and controls to remain usable.
   _Acceptance:_ content fits the viewport without horizontal overflow and
   primary actions wrap rather than clipping.
+- **As a social creator or marketer**, I want vertical source slides for
+  Instagram/TikTok-style posts. _Acceptance:_ the library exposes a vertical
+  9:16 filter, vertical templates use portrait previews, and export produces a
+  portrait `.pptx` with 32 slides and speaker notes.
 - **As a maintainer**, I want confidence that all slide types export.
   _Acceptance:_ unit tests execute the PowerPoint renderer for the complete
   catalog and coverage stays above the enforced threshold.

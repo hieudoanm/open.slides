@@ -10,6 +10,7 @@ catalog committed under `packages/landing/src/data/`.
 | Field           | Purpose                                                              |
 | --------------- | -------------------------------------------------------------------- |
 | `id`            | Stable URL/export identifier used in `?template=<id>` and filenames  |
+| `format`        | `wide` for 16:9 presentations or `vertical` for 9:16 social slides   |
 | `name`          | Human-readable template system name                                  |
 | `tagline`       | Short card-level positioning copy                                    |
 | `description`   | Longer modal and export metadata description                         |
@@ -72,14 +73,17 @@ Supported core types are `cover`, `agenda`, `problem`, `solution`, `split`,
 `framework`, `risk`, `resources`, `scorecard`, and `decision`.
 
 The generated catalog standard is stricter than reuse tolerance: each of the
-32 templates contains exactly 32 slides and uses every one of the 32 semantic
-types exactly once. `layoutId` is unique across the entire catalog. The ten-bit
+64 templates contains exactly 32 slides and uses every one of the 32 semantic
+types exactly once. Within the wide catalog and within the vertical catalog,
+`layoutId` is unique across all 1,024 slides in that format. The two format
+catalogs each span the complete ten-bit identity space independently. The
 identity decodes as eight arrangement families × four alignments × four density
 scales × four geometric emphasis treatments × two sequence orientations. A deterministic
 invertible bit-mixing permutation distributes those combinations across
 template and slide positions while preserving the complete 0–1,023 identity
 space. HTML and PowerPoint must interpret the same decoder so a layout keeps
-its arrangement family and dimensional treatment across both renderers.
+its arrangement family and dimensional treatment across both renderers, then
+apply the correct wide or portrait canvas geometry.
 
 Legacy poster covers additionally support seven structural variants: `card`,
 `centered`, `cinematic`, `split`, `banner`, `mosaic`, and `stacked`. Those
@@ -110,7 +114,8 @@ Personalization is deterministic:
 
 ## PowerPoint file model
 
-Generated presentations use wide 13.333×7.5 inch geometry. Each slide includes:
+Generated wide presentations use 13.333×7.5 inch geometry. Generated vertical
+presentations use a custom 7.5×13.333 inch portrait geometry. Each slide includes:
 
 - a background color;
 - a motif built from editable shapes;

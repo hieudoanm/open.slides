@@ -1,3 +1,5 @@
+export type SlideFormat = 'wide' | 'vertical';
+
 export type Category =
   | 'Pitch'
   | 'Business'
@@ -127,6 +129,7 @@ export interface ThemeVariant {
 
 export interface SlideTemplate {
   id: string;
+  format: SlideFormat;
   name: string;
   tagline: string;
   description: string;

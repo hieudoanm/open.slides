@@ -41,24 +41,29 @@ client components, but all data is bundled at build time. The same typed
 `SlideSpec` model powers both the HTML preview and the PowerPoint renderer.
 
 The HTML renderer uses ordinary React markup plus custom CSS. Slide internals
-scale with container-query units (`cqw`), preserving a 16:9 presentation
-proportional system at card, thumbnail, and full-preview sizes.
+scale with container-query units (`cqw`). Wide slides preserve a 16:9
+proportional system; vertical slides use a 9:16 portrait proportional system at
+card, thumbnail, and full-preview sizes.
 
 The catalog is split by responsibility: `templates.ts` owns the legacy visual
 identities consolidated into Spectrum Core, `specialized-templates.ts` owns the
-original specialist metadata and copy seeds, and `adaptive-templates.ts` owns
-the additional specialist blueprints plus the deterministic 32×32 generation
-program. Generation assigns every slide one unique `layoutId` in the 0–1,023
-combinatorial layout space. `lib/layout.ts` is the shared decoder used by both
-renderers.
+original specialist metadata and copy seeds, `adaptive-templates.ts` owns the
+additional wide specialist blueprints plus the deterministic wide 32×32
+generation program, and `vertical-templates.ts` owns the social blueprints plus
+the vertical 32×32 generation program. Each format catalog independently assigns
+every slide one unique `layoutId` in the 0–1,023 combinatorial layout space.
+`lib/layout.ts` is the shared decoder used by both renderers.
 
-The PowerPoint renderer translates the same slide specifications into absolute
-13.333×7.5 inch PowerPoint coordinates. It creates editable text boxes and
-shape primitives rather than embedding rasterized previews.
+The PowerPoint renderer translates the same slide specifications into editable
+text boxes and shape primitives rather than embedding rasterized previews. Wide
+exports use absolute 13.333×7.5 inch PowerPoint coordinates. Vertical exports
+define a custom 7.5×13.333 inch portrait layout and use portrait-specific panel,
+flow, editorial, dashboard, and statement geometry rather than rotating or
+cropping the wide compositions.
 
 ## State architecture
 
-- Search, category, sort, favorites-only mode, selected template, active
+- Search, format, category, sort, favorites-only mode, selected template, active
   slide, and customization values are React state.
 - Favorites persist in `localStorage` under `open-slides-favorites`.
 - Theme preference persists in `localStorage` under `open-slides-theme`.

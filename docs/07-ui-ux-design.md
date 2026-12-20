@@ -11,7 +11,8 @@
 - Buttons use pill radii and strong visual hierarchy. Primary actions are
   browse, preview, customize, and download.
 - The slide preview uses custom CSS because exact presentation typography and
-  geometry scale with container-query units.
+  geometry scale with container-query units. Wide artwork uses a 16:9 canvas;
+  vertical social artwork uses a centered 9:16 portrait canvas.
 
 ## Route structure
 
@@ -30,15 +31,18 @@ Open Graph artwork.
    primary actions, catalog statistics, and featured slide preview.
 3. Capability strip explaining `.pptx` export, Google Slides compatibility,
    speaker notes, editable objects, and no-upload operation.
-4. Template library controls and cards.
+4. Template library search, sort, favorites, format, and category controls,
+   then cards.
 5. Three-step workflow.
 6. FAQ and footer.
 
 ## Template cards
 
-Cards show a live cover preview, category, slide count, name, tagline, preview
-action, and favorite toggle. Hover treatment may elevate the card but must not
-be required to access the primary action.
+Cards show a live cover preview, category, slide count, format badge, name,
+tagline, preview action, and favorite toggle. Vertical covers are scaled as
+centered portrait artwork inside a consistent card media frame so the catalog
+grid remains scannable. Hover treatment may elevate the card but must not be
+required to access the primary action.
 
 ## Template detail modal
 

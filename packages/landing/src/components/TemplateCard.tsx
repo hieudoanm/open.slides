@@ -27,10 +27,11 @@ export default function TemplateCard({
         type="button"
         onClick={() => onOpen(template)}
         aria-label={`Open ${template.name}`}>
-        <div className="overflow-hidden rounded-xl shadow-lg">
+        <div className="template-card-media overflow-hidden rounded-xl shadow-lg">
           <SlidePreview
             spec={template.slides[0]}
             theme={template.theme}
+            format={template.format}
             compact
           />
         </div>
@@ -46,6 +47,10 @@ export default function TemplateCard({
             </span>
             <span className="badge badge-outline text-xs font-bold">
               {template.slides.length} slides
+            </span>
+            <span
+              className={`badge text-xs font-bold ${template.format === 'vertical' ? 'badge-secondary' : 'badge-outline'}`}>
+              {template.format === 'vertical' ? '9:16 vertical' : '16:9 wide'}
             </span>
           </div>
           <h3 className="card-title text-xl font-black tracking-tight">

@@ -17,7 +17,7 @@ Coverage expectations include:
 - route, metadata, layout, sitemap, error, loading, and not-found rendering;
 - every slide type, motif, compact mode, and thumbnail rendering path;
 - search empty states and reset behaviour;
-- category filtering, sorting, favorites, and persistence;
+- format and category filtering, sorting, favorites, and persistence;
 - deep-link restoration and malformed local-storage tolerance;
 - modal opening, closing, backdrop behaviour, keyboard navigation, thumbnails,
   and slide inventory controls;
@@ -33,8 +33,8 @@ branches, functions, and lines. The normal `pnpm test` command runs coverage so
 CI cannot regress below the threshold silently.
 
 The current suite intentionally tests the real catalog rather than only small
-fixtures. This catches broken template data, missing slide types, and export
-rendering regressions across all 1,024 slides.
+fixtures. This catches broken template data, missing slide types, incorrect
+format metadata, and export rendering regressions across all 2,048 slides.
 
 Run with:
 
@@ -68,10 +68,11 @@ the site in headless Chromium, applies the light theme, and writes
 Manual browser verification should additionally cover:
 
 - card and featured-preview modal opening;
-- search, filtering, sorting, favorites, and empty reset;
+- search, format/category filtering, sorting, favorites, and empty reset;
 - slide navigation and keyboard shortcuts;
 - accent/font/copy customization;
-- PowerPoint download integrity and slide/note counts;
+- PowerPoint download integrity, page dimensions, and slide/note counts for
+  both wide and vertical formats;
 - Google Slides guidance;
 - mobile layout without horizontal overflow;
 - browser console errors.

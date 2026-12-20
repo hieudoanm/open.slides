@@ -16,9 +16,10 @@ describe('app routes and metadata', () => {
   it('renders the home page and exposes canonical metadata', () => {
     const html = renderToStaticMarkup(<HomePage />);
     expect(html).toContain(
-      'Presentation templates ready before your coffee is.'
+      'Presentation and social templates ready before your coffee is.'
     );
-    expect(metadata.description).toContain('ready-to-use PowerPoint');
+    expect(metadata.description).toContain('ready-to-use wide presentation');
+    expect(metadata.description).toContain('vertical social');
     expect(metadata.alternates?.canonical).toBe('/');
   });
 

@@ -10,15 +10,18 @@ application compatibility expectations.
 
 Exports:
 
-- `templates: SlideTemplate[]` — ordered canonical catalog;
+- `wideTemplates: SlideTemplate[]` — ordered wide 16:9 catalog;
+- `verticalTemplates: SlideTemplate[]` — ordered vertical 9:16 social catalog;
+- `templates: SlideTemplate[]` — combined ordered canonical catalog;
 - `categories` — controlled filter categories;
 - `accentSwatches` — permitted quick accent choices;
 - `fontChoices` — labeled font-personality options.
 
-Catalog invariants are tested: 32 unique template IDs, exactly 32 slides per
-template, 1,024 total slides, complete coverage of all 32 semantic slide types
-in every template, unique `layoutId` values spanning 0–1,023, non-empty slide
-titles, speaker notes, and valid accent colors.
+Catalog invariants are tested: 64 unique template IDs split into 32 wide and
+32 vertical systems, exactly 32 slides per template, 2,048 total slides,
+complete coverage of all 32 semantic slide types in every template, unique
+`layoutId` values spanning 0–1,023 independently within each format catalog,
+non-empty slide titles, speaker notes, correct format markers, and valid accent colors.
 
 ### `lib/customize.ts`
 
@@ -48,7 +51,9 @@ Exports:
   entry when `themeId` is supplied, then merges accent and typography overrides
   with the source theme;
 - `downloadTemplate(template, customization)` — lazy-loads `pptxgenjs`,
-  renders every slide, and writes `<template-id>-open-slides.pptx`.
+  selects wide 16:9 or custom vertical 9:16 page geometry from
+  `template.format`, renders every slide, and writes
+  `<template-id>-open-slides.pptx`.
 
 PowerPoint colors passed to `pptxgenjs` must be uppercase hexadecimal strings
 without the leading `#`.

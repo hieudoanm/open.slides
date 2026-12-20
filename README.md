@@ -6,15 +6,17 @@ Open Slides is a monorepo containing the Next.js landing/template application in
 
 ## Features
 
-- 32 complete presentation template systems with 1,024 editable slides total
-- Every template contains 32 slides and every slide has a unique parameterized layout identity
+- 64 complete template systems with 2,048 editable slides total: 32 wide 16:9 presentation systems and 32 vertical 9:16 social systems
+- Every template contains 32 slides; within each format, all 1,024 slides have unique parameterized layout identities
+- Vertical systems are designed for Instagram, TikTok, Shorts, and other mobile-first social posts
 - Spectrum Core: one universal narrative system with 16 switchable visual identities
-- Specialist systems for sales, customer success, research, crisis response, hiring, onboarding, partnerships, product definition, design, engineering, security, finance, strategy, market entry, content, community, pricing, data quality, AI adoption, sustainability, and mobile launches
+- Wide specialist systems for sales, customer success, research, crisis response, hiring, onboarding, partnerships, product definition, design, engineering, security, finance, strategy, market entry, content, community, pricing, data quality, AI adoption, sustainability, and mobile launches
+- Vertical specialist systems for hooks, launches, creator education, product teasers, founder notes, data stories, events, testimonials, behind-the-scenes stories, tutorials, offers, Q&A, wellness, finance, recruiting, research, design, travel, food, nonprofit appeals, podcasts, newsletters, webinars, and campaigns
 - Live slide-by-slide previews with keyboard navigation
 - Real `.pptx` generation in the browser using pptxgenjs
 - Google Slides import guidance
 - Accent, typography, brand, title, audience, and closing-ask customization
-- Search, category filters, sorting, favorites, and shareable template links
+- Search, format filters, category filters, sorting, favorites, and shareable template links
 - Speaker notes included in generated decks
 - No account, server, or content upload required
 
@@ -25,7 +27,7 @@ The numbered product and engineering specification lives in [`docs/`](docs/READM
 ## Repository structure
 
 - `packages/landing/` — static Next.js template application
-- `packages/landing/src/data/` — canonical themes, specialist metadata, and the adaptive 1,024-layout catalog generator
+- `packages/landing/src/data/` — canonical themes, specialist metadata, and the wide/vertical adaptive 1,024-layout catalog generators
 - `packages/landing/src/lib/` — personalization and browser-local `.pptx` export
 - `assets/` — canonical branding sources and synchronization scripts
 - `docs/` — normative product and engineering documentation

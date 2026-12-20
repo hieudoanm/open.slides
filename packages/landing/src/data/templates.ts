@@ -7,6 +7,7 @@ import type {
 } from '@/types';
 import { buildAdaptiveCatalog } from './adaptive-templates';
 import { specializedTemplates } from './specialized-templates';
+import { buildVerticalCatalog } from './vertical-templates';
 
 const fontStack = (font: string) => `${font}, Inter, Arial, sans-serif`;
 
@@ -299,6 +300,7 @@ interface TemplateSeed {
 
 const seed = (item: TemplateSeed, index: number): SlideTemplate => ({
   ...item,
+  format: 'wide',
   slides: makeSlides(item.content, index),
 });
 
@@ -995,10 +997,17 @@ const spectrumCore: SlideTemplate = {
   })),
 };
 
-export const templates: SlideTemplate[] = buildAdaptiveCatalog([
+export const wideTemplates: SlideTemplate[] = buildAdaptiveCatalog([
   spectrumCore,
   ...specializedTemplates,
 ]);
+
+export const verticalTemplates: SlideTemplate[] = buildVerticalCatalog();
+
+export const templates: SlideTemplate[] = [
+  ...wideTemplates,
+  ...verticalTemplates,
+];
 
 export const categories = Array.from(
   new Set(templates.map((template) => template.category))

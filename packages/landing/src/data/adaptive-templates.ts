@@ -76,7 +76,7 @@ interface BlueprintOptions {
 }
 
 function blueprint(options: BlueprintOptions): SlideTemplate {
-  return { ...options, slides: [] };
+  return { ...options, format: 'wide', slides: [] };
 }
 
 const additionalBlueprints: SlideTemplate[] = [
@@ -1097,7 +1097,7 @@ const program: ProgramEntry[] = [
   },
 ];
 
-function fill(text: string, template: SlideTemplate) {
+export function fill(text: string, template: SlideTemplate) {
   const domain =
     template.content.domain ??
     template.useCases[0]?.toLowerCase() ??
@@ -1140,7 +1140,7 @@ function capitalizeCopy(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function generatedFields(
+export function generatedFields(
   template: SlideTemplate,
   templateIndex: number,
   slideIndex: number
@@ -1228,7 +1228,7 @@ function generatedFields(
   };
 }
 
-function permuteLayoutId(ordinal: number) {
+export function permuteLayoutId(ordinal: number) {
   const mixed = (ordinal * 33) % 1024;
   return ((mixed << 5) | (mixed >> 5)) & 1023;
 }

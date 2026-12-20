@@ -29,9 +29,9 @@ Delivery and operations
 ## Product vision
 
 Open Slides turns the blank presentation problem into a library of complete,
-opinionated deck systems. A visitor can preview the full narrative, adapt the
-copy and visual identity, and export an editable PowerPoint file without an
-account, upload, server, or external generation service.
+opinionated wide deck and vertical social-slide systems. A visitor can preview
+the full narrative, adapt the copy and visual identity, and export an editable
+PowerPoint file without an account, upload, server, or external generation service.
 
 The product is deliberately local-first: templates are committed source data,
 customization happens in memory in the browser, favorites remain in

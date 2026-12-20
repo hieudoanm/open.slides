@@ -1,21 +1,29 @@
 import { describe, expect, it } from 'vitest';
 
-import { templates } from '@/data/templates';
+import { templates, verticalTemplates, wideTemplates } from '@/data/templates';
 import { hasContentCustomization, personalizeTemplate } from '@/lib/customize';
 import { decodeAdaptiveLayout } from '@/lib/layout';
 
 describe('template catalog', () => {
-  it('contains thirty-two semantically distinct template systems', () => {
-    expect(templates).toHaveLength(32);
-    expect(new Set(templates.map((template) => template.id)).size).toBe(32);
+  it('contains sixty-four semantically distinct wide and vertical template systems', () => {
+    expect(templates).toHaveLength(64);
+    expect(wideTemplates).toHaveLength(32);
+    expect(verticalTemplates).toHaveLength(32);
+    expect(new Set(templates.map((template) => template.id)).size).toBe(64);
+    expect(wideTemplates.every((template) => template.format === 'wide')).toBe(
+      true
+    );
+    expect(
+      verticalTemplates.every((template) => template.format === 'vertical')
+    ).toBe(true);
     expect(templates[0].id).toBe('spectrum-core');
     expect(templates[0].themeVariants).toHaveLength(16);
   });
 
-  it('ships 1,024 editable slides with required presentation copy', () => {
+  it('ships 2,048 editable slides with required presentation copy', () => {
     expect(
       templates.reduce((count, template) => count + template.slides.length, 0)
-    ).toBe(1024);
+    ).toBe(2048);
     for (const template of templates) {
       expect(template.slides).toHaveLength(32);
       expect(template.theme.accent).toMatch(/^#?[0-9a-f]{6}$/i);
@@ -26,14 +34,7 @@ describe('template catalog', () => {
     }
   });
 
-  it('assigns 1,024 unique layout identities and every semantic type in each deck', () => {
-    const layoutIds = templates.flatMap((template) =>
-      template.slides.map((slide) => slide.layoutId)
-    );
-    expect(new Set(layoutIds).size).toBe(1024);
-    expect(Math.min(...layoutIds.map((id) => id ?? 0))).toBe(0);
-    expect(Math.max(...layoutIds.map((id) => id ?? 0))).toBe(1023);
-
+  it('assigns 1,024 unique layout identities per format and every semantic type in each deck', () => {
     const semanticTypes = [
       'cover',
       'agenda',
@@ -69,27 +70,36 @@ describe('template catalog', () => {
       'decision',
     ] as const;
 
-    for (const template of templates) {
-      const decoded = template.slides.map((slide) =>
-        decodeAdaptiveLayout(slide.layoutId)
+    for (const catalog of [wideTemplates, verticalTemplates]) {
+      const layoutIds = catalog.flatMap((template) =>
+        template.slides.map((slide) => slide.layoutId)
       );
-      for (let arrangement = 0; arrangement < 8; arrangement += 1) {
-        expect(
-          decoded.filter((layout) => layout.arrangementIndex === arrangement)
-        ).toHaveLength(4);
-      }
-      for (const [dimension, size, expected] of [
-        ['alignment', 4, 8],
-        ['density', 4, 8],
-        ['emphasis', 4, 8],
-      ] as const) {
-        for (let value = 0; value < size; value += 1) {
+      expect(new Set(layoutIds).size).toBe(1024);
+      expect(Math.min(...layoutIds.map((id) => id ?? 0))).toBe(0);
+      expect(Math.max(...layoutIds.map((id) => id ?? 0))).toBe(1023);
+
+      for (const template of catalog) {
+        const decoded = template.slides.map((slide) =>
+          decodeAdaptiveLayout(slide.layoutId)
+        );
+        for (let arrangement = 0; arrangement < 8; arrangement += 1) {
           expect(
-            decoded.filter((layout) => layout[dimension] === value)
-          ).toHaveLength(expected);
+            decoded.filter((layout) => layout.arrangementIndex === arrangement)
+          ).toHaveLength(4);
         }
+        for (const [dimension, size, expected] of [
+          ['alignment', 4, 8],
+          ['density', 4, 8],
+          ['emphasis', 4, 8],
+        ] as const) {
+          for (let value = 0; value < size; value += 1) {
+            expect(
+              decoded.filter((layout) => layout[dimension] === value)
+            ).toHaveLength(expected);
+          }
+        }
+        expect(decoded.filter((layout) => layout.reversed)).toHaveLength(16);
       }
-      expect(decoded.filter((layout) => layout.reversed)).toHaveLength(16);
     }
 
     for (const template of templates) {

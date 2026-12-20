@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
-import type { SlideSpec, Theme } from '@/types';
+import type { SlideFormat, SlideSpec, Theme } from '@/types';
 import { decodeAdaptiveLayout } from '@/lib/layout';
 
 interface SlidePreviewProps {
   spec: SlideSpec;
   theme: Theme;
+  format?: SlideFormat;
   index?: number;
   compact?: boolean;
 }
@@ -315,6 +316,7 @@ function AdaptiveLayout({ spec, index }: { spec: SlideSpec; index: number }) {
 export default function SlidePreview({
   spec,
   theme,
+  format = 'wide',
   index = 0,
   compact = false,
 }: SlidePreviewProps) {
@@ -852,7 +854,13 @@ export default function SlidePreview({
 
   return (
     <div
-      className={`slide-preview ${compact ? 'compact' : ''}`}
+      className={[
+        'slide-preview',
+        format === 'vertical' ? 'vertical-slide' : '',
+        compact ? 'compact' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       style={style}
       aria-label={`${spec.title} preview`}>
       <Motif theme={theme} />

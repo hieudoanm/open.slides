@@ -15,7 +15,12 @@ import TemplateCard from '@/components/TemplateCard';
 import TemplateDetail from '@/components/TemplateDetail';
 import SlidePreview from '@/components/SlidePreview';
 import { categories, templates } from '@/data/templates';
-import type { Category, SlideTemplate, TemplateCustomization } from '@/types';
+import type {
+  Category,
+  SlideFormat,
+  SlideTemplate,
+  TemplateCustomization,
+} from '@/types';
 import { downloadTemplate } from '@/lib/pptx';
 
 type SortMode = 'popular' | 'name' | 'slides';
@@ -36,6 +41,7 @@ function loadFavorites() {
 export default function OpenSlidesApp() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | Category>('All');
+  const [format, setFormat] = useState<'All' | SlideFormat>('All');
   const [sortMode, setSortMode] = useState<SortMode>('popular');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(() =>
@@ -63,6 +69,7 @@ export default function OpenSlidesApp() {
       .filter(
         (template) => category === 'All' || template.category === category
       )
+      .filter((template) => format === 'All' || template.format === format)
       .filter((template) => !favoritesOnly || favorites.has(template.id))
       .filter((template) => {
         if (!normalizedQuery) return true;
@@ -87,7 +94,7 @@ export default function OpenSlidesApp() {
         if (sortMode === 'slides') return b.slides.length - a.slides.length;
         return b.popularity - a.popularity;
       });
-  }, [category, favorites, favoritesOnly, query, sortMode]);
+  }, [category, favorites, favoritesOnly, format, query, sortMode]);
 
   const featured =
     templates.find((template) => template.featured) ?? templates[0];
@@ -137,12 +144,12 @@ export default function OpenSlidesApp() {
               <PiFilePpt /> PowerPoint-ready · Google Slides-friendly
             </div>
             <h1 className="mt-6 max-w-3xl text-5xl leading-[0.95] font-black tracking-[-0.07em] text-balance sm:text-6xl lg:text-7xl">
-              Presentation templates ready before your coffee is.
+              Presentation and social templates ready before your coffee is.
             </h1>
             <p className="text-base-content/65 mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
-              Browse polished deck systems, preview every slide, customize the
-              copy and visual identity, then export a real .pptx directly from
-              your browser.
+              Browse polished wide deck systems and vertical social templates,
+              preview every slide, customize the copy and visual identity, then
+              export a real .pptx directly from your browser.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#templates" className="btn btn-primary btn-lg">
@@ -174,7 +181,11 @@ export default function OpenSlidesApp() {
           <div className="relative">
             <div className="from-primary/25 to-secondary/20 absolute inset-8 -rotate-2 rounded-[2rem] bg-gradient-to-br blur-sm" />
             <div className="relative rotate-1 drop-shadow-2xl">
-              <SlidePreview spec={featured.slides[0]} theme={featured.theme} />
+              <SlidePreview
+                spec={featured.slides[0]}
+                theme={featured.theme}
+                format={featured.format}
+              />
             </div>
           </div>
         </div>
@@ -209,9 +220,9 @@ export default function OpenSlidesApp() {
             Pick a deck system, not a blank slide.
           </h2>
           <p className="text-base-content/65 mt-4 text-lg">
-            Every template includes a complete narrative arc: opening, context,
-            recommendation, proof, roadmap, ownership, customer voice, and next
-            step.
+            Every template includes a complete narrative arc. Choose wide 16:9
+            systems for meetings and presentations, or vertical 9:16 systems for
+            Instagram, TikTok, Shorts, and mobile-first social posts.
           </p>
         </div>
 
@@ -253,6 +264,24 @@ export default function OpenSlidesApp() {
               <PiStar /> Favorites
             </button>
           </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Slide formats">
+          {(
+            [
+              ['All', 'All formats'],
+              ['wide', 'Wide 16:9'],
+              ['vertical', 'Vertical 9:16'],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={`btn btn-sm ${format === value ? 'btn-secondary' : 'btn-outline'}`}
+              onClick={() => setFormat(value)}>
+              {label}
+            </button>
+          ))}
         </div>
 
         <div
@@ -302,6 +331,7 @@ export default function OpenSlidesApp() {
                 onClick={() => {
                   setQuery('');
                   setCategory('All');
+                  setFormat('All');
                   setFavoritesOnly(false);
                 }}>
                 Reset filters
@@ -318,7 +348,7 @@ export default function OpenSlidesApp() {
               Workflow
             </div>
             <h2 className="mt-4 text-4xl font-black tracking-[-0.05em] sm:text-5xl">
-              From template to presentation in three steps.
+              From template to publication in three steps.
             </h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -335,8 +365,8 @@ export default function OpenSlidesApp() {
               ],
               [
                 '03',
-                'Export and present anywhere',
-                'Download a real PowerPoint file locally, then present it directly or import it into Google Slides.',
+                'Export and publish anywhere',
+                'Download a real wide or vertical PowerPoint file locally, then present it, post it, or import it into Google Slides.',
               ],
             ].map(([step, title, body]) => (
               <article
@@ -381,6 +411,10 @@ export default function OpenSlidesApp() {
             [
               'What should I customize first?',
               'Replace placeholder metrics, customer proof, team roles, and visual cards with your real material. The structure is ready; the evidence should be yours.',
+            ],
+            [
+              'Can I use vertical templates for Instagram or TikTok?',
+              'Yes. Vertical systems use a 9:16 portrait canvas for mobile-first social posts and export as portrait .pptx files that can be edited, rendered, or imported into Google Slides.',
             ],
           ].map(([question, answer], index) => (
             <details

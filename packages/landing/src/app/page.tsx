@@ -3,7 +3,7 @@ import OpenSlidesApp from '@/components/OpenSlidesApp';
 
 export const metadata: Metadata = {
   description:
-    'Browse ready-to-use PowerPoint and Google Slides template systems, customize them live, and export editable .pptx decks locally.',
+    'Browse ready-to-use wide presentation and vertical social template systems, customize them live, and export editable 16:9 or 9:16 .pptx decks locally.',
   alternates: { canonical: '/' },
 };
 

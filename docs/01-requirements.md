@@ -2,8 +2,9 @@
 
 ## Functional requirements
 
-- **FR-1** Render a library of 32 complete presentation template systems.
-- **FR-2** Provide exactly 32 editable slides per template, for 1,024 catalog
+- **FR-1** Render a library of 64 complete template systems: 32 wide 16:9
+  presentation systems and 32 vertical 9:16 social systems.
+- **FR-2** Provide exactly 32 editable slides per template, for 2,048 catalog
   slides total.
 - **FR-3** Render scaled slide previews for the complete controlled slide-type
   set: cover, agenda, problem, solution, split, stats, process, timeline,
@@ -11,14 +12,18 @@
   spotlight, dashboard, funnel, lanes, kanban, storyboard, gallery, radial,
   memo, schedule, checklist, framework, risk, resources, scorecard, and
   decision. Every template must use each semantic type exactly once.
-- **FR-3a** Assign every catalog slide a unique `layoutId` from 0 through
-  1,023. The adaptive HTML and PowerPoint renderers must decode that identity
-  into arrangement, alignment, density, geometric emphasis, and
-  sequence-orientation dimensions rather than recoloring one shared composition.
+- **FR-3a** Assign every slide in each format catalog a unique `layoutId`
+  from 0 through 1,023. The wide and vertical catalogs each span the complete
+  identity space independently. The adaptive HTML and PowerPoint renderers must
+  decode that identity into arrangement, alignment, density, geometric emphasis,
+  and sequence-orientation dimensions rather than recoloring one shared composition.
+- **FR-3b** Render wide templates on a 16:9 canvas and vertical social
+  templates on a 9:16 portrait canvas. Vertical composition must remain
+  mobile-legible and must not simply rotate or crop the wide layout.
 - **FR-4** Support search across template names, taglines, descriptions,
   categories, tone, use cases, and visual-identity variant names.
-- **FR-5** Support category filtering, popularity/name/slide-count sorting,
-  and an empty-result reset path.
+- **FR-5** Support format filtering (all, wide 16:9, vertical 9:16), category
+  filtering, popularity/name/slide-count sorting, and an empty-result reset path.
 - **FR-6** Allow users to save favorite templates in browser `localStorage`
   and filter to favorites.
 - **FR-7** Open a detail modal showing the active slide, all thumbnails,
@@ -34,7 +39,9 @@
   closing-ask copy overrides before export.
 - **FR-12** Reflect customization immediately in the preview.
 - **FR-13** Generate a valid editable `.pptx` locally in the browser with
-  slide objects, visual motifs, footers, and speaker notes.
+  slide objects, visual motifs, footers, and speaker notes. Wide exports use
+  13.333×7.5 inch geometry; vertical exports use 7.5×13.333 inch portrait
+  geometry suitable for mobile-social source material.
 - **FR-14** Lazy-load `pptxgenjs` only when export is requested.
 - **FR-15** Provide a Google Slides path that downloads the `.pptx`, opens
   Google Slides in another tab, and explains the import steps.

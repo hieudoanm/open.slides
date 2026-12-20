@@ -17,17 +17,17 @@ describe('OpenSlidesApp static rendering', () => {
   it('renders the complete template library and marketing sections', () => {
     const html = renderToStaticMarkup(<OpenSlidesApp />);
     expect(html).toContain(
-      'Presentation templates ready before your coffee is.'
+      'Presentation and social templates ready before your coffee is.'
     );
     expect(html).toContain('Pick a deck system, not a blank slide.');
-    expect(html).toContain('From template to presentation in three steps.');
+    expect(html).toContain('From template to publication in three steps.');
     expect(html).toContain('Built for fast, practical reuse.');
     expect(html).toContain('Spectrum Core');
     expect(html).toContain('Mission Impact');
     expect((html.match(/Open template/g) ?? []).length).toBeGreaterThanOrEqual(
       templates.length
     );
-    expect(html).toContain('1024');
+    expect(html).toContain('2048');
   });
 });
 
@@ -41,6 +41,7 @@ describe('SlidePreview rendering', () => {
               key={`${template.id}-${index}`}
               spec={slide}
               theme={template.theme}
+              format={template.format}
               index={index}
               compact={index % 2 === 0}
             />
@@ -50,13 +51,15 @@ describe('SlidePreview rendering', () => {
     );
 
     for (const template of templates) {
-      expect(html).toContain(template.slides[0].title);
+      const title = template.slides[0].title.replace(/&/g, '&amp;');
+      expect(html).toContain(title);
     }
     expect(html).toContain('adaptive-layout');
+    expect(html).toContain('vertical-slide');
     expect(html).toContain('arrangement-statement');
     expect(html).toContain('Open Slides');
     expect((html.match(/slide-preview/g) ?? []).length).toBeGreaterThanOrEqual(
-      1024
+      2048
     );
   });
 

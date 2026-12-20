@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ['latin'] });
 const GITHUB = 'https://github.com/hieudoanm/open.slides';
 
 const DESCRIPTION =
-  'Open Slides — ready-to-use presentation template systems for PowerPoint and Google Slides. Preview, customize, and export polished decks locally in your browser.';
+  'Open Slides — ready-to-use wide presentation and vertical social template systems for PowerPoint and Google Slides. Preview, customize, and export polished 16:9 decks or 9:16 social slides locally in your browser.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/open.slides/'),
@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     'PowerPoint templates',
     'Google Slides templates',
     'pitch deck',
+    'vertical slides',
+    'Instagram templates',
+    'TikTok templates',
     'slides',
     'pptx',
   ],

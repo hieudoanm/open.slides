@@ -136,9 +136,20 @@ describe('OpenSlidesApp interactions', () => {
     await click(buttonByText(container, 'Reset filters'));
     expect(openCardCount(container)).toBe(templates.length);
 
-    await changeValue(search!, 'webinar');
-    expect(openCardCount(container)).toBe(1);
+    await click(buttonByText(container, 'Vertical 9:16'));
+    expect(openCardCount(container)).toBe(32);
+    expect(container.textContent).toContain('Hook Studio');
+    expect(container.textContent).not.toContain('Spectrum Core');
+    await click(buttonByText(container, 'Wide 16:9'));
+    expect(openCardCount(container)).toBe(32);
     expect(container.textContent).toContain('Spectrum Core');
+    await click(buttonByText(container, 'All formats'));
+    expect(openCardCount(container)).toBe(templates.length);
+
+    await changeValue(search!, 'webinar');
+    expect(openCardCount(container)).toBe(2);
+    expect(container.textContent).toContain('Spectrum Core');
+    expect(container.textContent).toContain('Webinar Promo');
     await changeValue(search!, '');
     expect(openCardCount(container)).toBe(templates.length);
 
@@ -162,7 +173,13 @@ describe('OpenSlidesApp interactions', () => {
 
     await click(buttonByText(container, 'Pitch'));
     expect(openCardCount(container)).toBeLessThan(templates.length);
-    await click(buttonByText(container, 'All'));
+    const categoryAll = [
+      ...container.querySelectorAll<HTMLButtonElement>(
+        '[aria-label="Template categories"] button'
+      ),
+    ].find((button) => button.textContent?.trim() === 'All');
+    expect(categoryAll).toBeTruthy();
+    await click(categoryAll!);
     expect(openCardCount(container)).toBe(templates.length);
 
     const sort = container.querySelector<HTMLSelectElement>('select');

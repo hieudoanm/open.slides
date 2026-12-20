@@ -48,7 +48,17 @@ local-first scope.
   `themeId` customization.
 - Added ten structurally distinct specialist template systems.
 - Added fourteen specialist slide types with matching HTML and PowerPoint
-  renderers, then expanded into a 32-system, 1,024-slide adaptive catalog.
+  renderers, then expanded into a 32-system, 1,024-slide adaptive wide catalog.
+
+### Phase 6 — Vertical social catalog
+
+- Added a required `wide`/`vertical` format dimension to template metadata.
+- Added 32 vertical 9:16 social template systems, each with 32 slides and a
+  complete 1,024-layout identity space independent of the wide catalog.
+- Added portrait HTML composition overrides for all adaptive arrangement
+  families and a vertical format filter in the catalog UI.
+- Added custom portrait `.pptx` page geometry and portrait-specific adaptive
+  PowerPoint rendering.
 
 ## Controlled future work
 
@@ -59,7 +69,7 @@ architecture and includes tests plus documentation updates.
 
 - Additional complete template systems with strong narrative differentiation.
 - Additional arrangement dimensions or semantic types only when both HTML and
-  PowerPoint renderers implement them and the 1,024-layout invariant is revised deliberately.
+  PowerPoint renderers implement them and the per-format 1,024-layout invariant is revised deliberately.
 - Improved PowerPoint fidelity and additional visual motifs.
 - Template-specific image placeholder guidance.
 - Accessibility refinements and keyboard/focus improvements.

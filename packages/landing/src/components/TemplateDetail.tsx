@@ -116,7 +116,8 @@ export default function TemplateDetail({
           <div>
             <div className="badge badge-primary badge-outline font-bold">
               {template.category} · {template.difficulty} ·{' '}
-              {template.slides.length} slides
+              {template.slides.length} slides ·{' '}
+              {template.format === 'vertical' ? '9:16 vertical' : '16:9 wide'}
             </div>
             <h2
               id="template-detail-title"
@@ -352,7 +353,12 @@ export default function TemplateDetail({
 
           <div className="order-1 min-w-0 lg:order-2">
             <div className="overflow-hidden rounded-2xl shadow-2xl">
-              <SlidePreview spec={slide} theme={theme} index={slideIndex} />
+              <SlidePreview
+                spec={slide}
+                theme={theme}
+                format={template.format}
+                index={slideIndex}
+              />
             </div>
             <div className="mt-4 flex items-center justify-between gap-3">
               <button
@@ -390,6 +396,7 @@ export default function TemplateDetail({
                   <SlidePreview
                     spec={item}
                     theme={theme}
+                    format={template.format}
                     index={index}
                     compact
                   />

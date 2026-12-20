@@ -28,14 +28,16 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
   identities.
 - `src/data/specialized-templates.ts` — original specialist metadata and copy
   seeds.
-- `src/data/adaptive-templates.ts` — additional specialist blueprints and the
-  deterministic 32×32 adaptive catalog generator.
+- `src/data/adaptive-templates.ts` — additional wide specialist blueprints and
+  the deterministic wide 32×32 adaptive catalog generator.
+- `src/data/vertical-templates.ts` — vertical social blueprints and the
+  deterministic vertical 32×32 adaptive catalog generator.
 - `src/lib/layout.ts` — shared arrangement/alignment/density/emphasis/sequence
   decoder for the 1,024 unique layout identities.
 - `src/lib/pptx.ts` — client-side pptxgenjs deck generation.
 - `src/lib/customize.ts` — copy personalization primitives.
 - `e2e/screenshots.mjs` — production static-export screenshot smoke test.
-- `screenshots/templates/` — canonical 16:9 cover artwork for all 32 templates.
+- `screenshots/templates/` — canonical cover artwork for all 64 wide and vertical templates.
 
 ## Conventions
 
@@ -44,12 +46,12 @@ pnpm run e2e:screenshots  # static-export smoke screenshot; run build first
 - PowerPoint generation must stay browser-local and lazy-load `pptxgenjs`.
 - Favorites and theme state stay in localStorage; never upload user content.
 - Use Tailwind/daisyUI for application chrome. The custom slide-preview CSS is
-  intentional because exact 16:9 typography scales with container-query units.
+  intentional because exact 16:9 and 9:16 typography scales with container-query units.
 - Keep template narratives complete: opening, context, recommendation, proof,
   roadmap, ownership, audience voice, and next step.
-- Preserve the catalog invariants: 32 templates, exactly 32 slides per
-  template, every semantic slide type once per template, and 1,024 unique
-  `layoutId` values total.
+- Preserve the catalog invariants: 64 templates (32 wide and 32 vertical),
+  exactly 32 slides per template, every semantic slide type once per template,
+  and 1,024 unique `layoutId` values independently within each format catalog.
 - Do not add recolored copies as separate templates. Use Spectrum Core theme
   variants for pure visual identities and create specialist templates only when
   their narrative purpose is genuinely different.

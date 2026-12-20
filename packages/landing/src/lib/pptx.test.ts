@@ -45,6 +45,7 @@ vi.mock('pptxgenjs', () => ({
     }> = [];
 
     writeFile = vi.fn().mockResolvedValue(undefined);
+    defineLayout = vi.fn();
 
     constructor() {
       pptxHarness.instances.push(this);
@@ -124,7 +125,11 @@ describe('downloadTemplate', () => {
 
     for (const [index, pptx] of pptxHarness.instances.entries()) {
       const template = templates[index];
-      expect(pptx.layout).toBe('LAYOUT_WIDE');
+      expect(pptx.layout).toBe(
+        template.format === 'vertical'
+          ? 'LAYOUT_VERTICAL_SOCIAL'
+          : 'LAYOUT_WIDE'
+      );
       expect(pptx.author).toBe('Open Slides');
       expect(pptx.company).toBe('Open Slides');
       expect(pptx.subject).toBe(template.description);
