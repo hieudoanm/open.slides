@@ -20,6 +20,16 @@ Open Slides is a monorepo containing the Next.js landing/template application in
 - Speaker notes included in generated decks
 - No account, server, or content upload required
 
+## Screenshots
+
+![Contact sheet of the 64 wide and vertical template systems](packages/landing/screenshots/templates-contact-sheet.png)
+
+| Spectrum Core | Editorial impact report | Metrics operating review |
+| --- | --- | --- |
+| ![Spectrum Core cover](packages/landing/screenshots/templates/01-spectrum-core-cover.png) | ![Editorial impact report cover](packages/landing/screenshots/templates/02-editorial-impact-report-cover.png) | ![Metrics operating review cover](packages/landing/screenshots/templates/03-metrics-operating-review-cover.png) |
+| **Product story** | **Investor snapshot** | **Hook studio (vertical)** |
+| ![Product story cover](packages/landing/screenshots/templates/05-product-story-cover.png) | ![Investor snapshot cover](packages/landing/screenshots/templates/06-investor-snapshot-cover.png) | ![Hook studio vertical cover](packages/landing/screenshots/templates/33-hook-studio-cover.png) |
+
 ## Documentation
 
 The numbered product and engineering specification lives in [`docs/`](docs/README.md). It covers requirements, architecture, the template data model, module contracts, UI/UX, testing, implementation, deployment, and operations. Contribution and community files live in [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`.github/`](.github/).
