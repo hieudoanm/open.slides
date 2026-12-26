@@ -62,7 +62,7 @@ jobs:
 
       - name: Test landing with coverage
         working-directory: packages/landing
-        run: pnpm run test
+        run: pnpm run test:coverage
 
       - name: Build landing static export
         working-directory: packages/landing
