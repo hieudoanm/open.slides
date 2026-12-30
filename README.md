@@ -34,15 +34,6 @@ Open Slides is a monorepo containing the Next.js landing/template application in
 
 The numbered product and engineering specification lives in [`docs/`](docs/README.md). It covers requirements, architecture, the template data model, module contracts, UI/UX, testing, implementation, deployment, and operations. Contribution and community files live in [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`.github/`](.github/).
 
-## Repository structure
-
-- `packages/landing/` — static Next.js template application
-- `packages/landing/src/data/` — canonical themes, specialist metadata, and the wide/vertical adaptive 1,024-layout catalog generators
-- `packages/landing/src/lib/` — personalization and browser-local `.pptx` export
-- `assets/` — canonical branding sources and synchronization scripts
-- `docs/` — normative product and engineering documentation
-- `.github/` — community files, issue/PR templates, and CI/Pages workflows
-
 ## Run locally
 
 ```bash
