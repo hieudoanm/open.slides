@@ -58,7 +58,7 @@ The production build must emit static entries for `/`, `/_not-found`, and
 After `pnpm build`, run:
 
 ```bash
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing e2e:screenshots
 ```
 
 The script serves `out/` with the production `/open.slides` base path, loads

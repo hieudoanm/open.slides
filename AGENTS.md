@@ -25,9 +25,9 @@ pnpm lint         # turbo lint
 pnpm test         # turbo tests with enforced v8 coverage
 pnpm build        # turbo production builds
 
-pnpm --filter @open-slides/landing dev
-pnpm --filter @open-slides/landing build
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing dev
+pnpm --filter @open.slides/landing build
+pnpm --filter @open.slides/landing e2e:screenshots
 
 ./assets/svg-to-png.sh
 ./assets/sync-assets.sh
@@ -48,4 +48,4 @@ pnpm --filter @open-slides/landing e2e:screenshots
 
 ## Validation
 
-`pnpm typecheck && pnpm lint && pnpm test && pnpm build` from the repository root. The landing build must produce `packages/landing/out/`; `pnpm --filter @open-slides/landing e2e:screenshots` must capture the production export after a build.
+`pnpm typecheck && pnpm lint && pnpm test && pnpm build` from the repository root. The landing build must produce `packages/landing/out/`; `pnpm --filter @open.slides/landing e2e:screenshots` must capture the production export after a build.

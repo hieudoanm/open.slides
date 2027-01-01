@@ -3,7 +3,7 @@
 ## Environments
 
 - **Local development:** `pnpm dev` or
-  `pnpm --filter @open-slides/landing dev`; no production base path.
+  `pnpm --filter @open.slides/landing dev`; no production base path.
 - **Production static export:** `pnpm build`; `basePath` and `assetPrefix` are
   `/open.slides`.
 - **Hosted site:** <https://hieudoanm.github.io/open.slides/>
@@ -44,7 +44,7 @@ pnpm typecheck
 pnpm lint
 pnpm test
 pnpm build
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing e2e:screenshots
 ```
 
 The screenshot script verifies that the production base path and static export

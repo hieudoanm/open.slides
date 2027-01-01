@@ -38,7 +38,7 @@ The numbered product and engineering specification lives in [`docs/`](docs/READM
 
 ```bash
 pnpm install
-pnpm --filter @open-slides/landing dev
+pnpm --filter @open.slides/landing dev
 ```
 
 ## Validate and build
@@ -55,7 +55,7 @@ The static production output is written to `packages/landing/out/`.
 After a production build, capture a static-export smoke screenshot with:
 
 ```bash
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing e2e:screenshots
 ```
 
 Regenerate brand assets with:

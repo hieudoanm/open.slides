@@ -47,7 +47,7 @@ pnpm build
 After a production build, validate the static export with:
 
 ```bash
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing e2e:screenshots
 ```
 
 Regenerate branding with:

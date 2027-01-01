@@ -6,7 +6,7 @@
 
 ```bash
 pnpm install
-pnpm --filter @open-slides/landing dev
+pnpm --filter @open.slides/landing dev
 ```
 
 ### Validate the repository
@@ -21,7 +21,7 @@ pnpm build
 ### Capture the static smoke screenshot
 
 ```bash
-pnpm --filter @open-slides/landing e2e:screenshots
+pnpm --filter @open.slides/landing e2e:screenshots
 ```
 
 ### Regenerate branding
